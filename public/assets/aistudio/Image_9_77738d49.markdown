@@ -1,0 +1,238 @@
+---
+name: Academic Operations System
+colors:
+  surface: '#f8f9ff'
+  surface-dim: '#cbdbf5'
+  surface-bright: '#f8f9ff'
+  surface-container-lowest: '#ffffff'
+  surface-container-low: '#eff4ff'
+  surface-container: '#e5eeff'
+  surface-container-high: '#dce9ff'
+  surface-container-highest: '#d3e4fe'
+  on-surface: '#0b1c30'
+  on-surface-variant: '#464554'
+  inverse-surface: '#213145'
+  inverse-on-surface: '#eaf1ff'
+  outline: '#777586'
+  outline-variant: '#c7c4d7'
+  surface-tint: '#5148d7'
+  primary: '#2a14b4'
+  on-primary: '#ffffff'
+  primary-container: '#4338ca'
+  on-primary-container: '#c1beff'
+  inverse-primary: '#c3c0ff'
+  secondary: '#006591'
+  on-secondary: '#ffffff'
+  secondary-container: '#39b8fd'
+  on-secondary-container: '#004666'
+  tertiary: '#00442d'
+  on-tertiary: '#ffffff'
+  tertiary-container: '#005e3f'
+  on-tertiary-container: '#4ddda2'
+  error: '#ba1a1a'
+  on-error: '#ffffff'
+  error-container: '#ffdad6'
+  on-error-container: '#93000a'
+  primary-fixed: '#e3dfff'
+  primary-fixed-dim: '#c3c0ff'
+  on-primary-fixed: '#100069'
+  on-primary-fixed-variant: '#372abf'
+  secondary-fixed: '#c9e6ff'
+  secondary-fixed-dim: '#89ceff'
+  on-secondary-fixed: '#001e2f'
+  on-secondary-fixed-variant: '#004c6e'
+  tertiary-fixed: '#6ffbbe'
+  tertiary-fixed-dim: '#4edea3'
+  on-tertiary-fixed: '#002113'
+  on-tertiary-fixed-variant: '#005236'
+  background: '#f8f9ff'
+  on-background: '#0b1c30'
+  surface-variant: '#d3e4fe'
+typography:
+  display-lg:
+    fontFamily: Inter
+    fontSize: 32px
+    fontWeight: '700'
+    lineHeight: 40px
+    letterSpacing: -0.025em
+  display-lg-mobile:
+    fontFamily: Inter
+    fontSize: 26px
+    fontWeight: '700'
+    lineHeight: 34px
+    letterSpacing: -0.02em
+  headline-lg:
+    fontFamily: Inter
+    fontSize: 24px
+    fontWeight: '600'
+    lineHeight: 32px
+    letterSpacing: -0.02em
+  headline-md:
+    fontFamily: Inter
+    fontSize: 20px
+    fontWeight: '600'
+    lineHeight: 28px
+    letterSpacing: -0.015em
+  headline-sm:
+    fontFamily: Inter
+    fontSize: 16px
+    fontWeight: '600'
+    lineHeight: 24px
+    letterSpacing: -0.01em
+  body-lg:
+    fontFamily: Inter
+    fontSize: 16px
+    fontWeight: '400'
+    lineHeight: 24px
+    letterSpacing: -0.005em
+  body-md:
+    fontFamily: Inter
+    fontSize: 14px
+    fontWeight: '400'
+    lineHeight: 20px
+    letterSpacing: 0em
+  body-sm:
+    fontFamily: Inter
+    fontSize: 13px
+    fontWeight: '400'
+    lineHeight: 18px
+    letterSpacing: 0em
+  label-md:
+    fontFamily: Inter
+    fontSize: 12px
+    fontWeight: '600'
+    lineHeight: 16px
+    letterSpacing: 0.02em
+  label-sm:
+    fontFamily: Inter
+    fontSize: 11px
+    fontWeight: '600'
+    lineHeight: 14px
+    letterSpacing: 0.04em
+  code-sm:
+    fontFamily: JetBrains Mono
+    fontSize: 12px
+    fontWeight: '500'
+    lineHeight: 16px
+    letterSpacing: 0em
+rounded:
+  sm: 0.25rem
+  DEFAULT: 0.5rem
+  md: 0.75rem
+  lg: 1rem
+  xl: 1.5rem
+  full: 9999px
+spacing:
+  gutter: 1.5rem
+  gutter-sm: 1rem
+  margin: 2rem
+  margin-sm: 1rem
+  space-xs: 0.25rem
+  space-sm: 0.5rem
+  space-md: 1rem
+  space-lg: 1.5rem
+  space-xl: 2rem
+---
+
+## Brand & Style
+
+The design system establishes an institutional yet hyper-modern SaaS experience engineered specifically for educational administrators, teachers, and school registrars. The visual tone balances administrative authority with effortless operational clarity. It avoids cold clinical sterility in favor of structured optimism—giving staff immediate clarity across dense records while maintaining human warmth.
+
+### Visual Style Movement
+The aesthetic synthesizes **Corporate Modern** with **Refined Data Density**:
+- **Pristine surfaces:** Pure white cards float over an airy slate foundation, establishing clean delineations without visual clutter.
+- **Micro-tactility:** Interactive states utilize soft, controlled depth rather than flat abstraction, reinforcing confidence during high-stakes record modification.
+- **Functional telemetry:** Specific visual affordances for real-time camera overlays, computer vision recognition bounding boxes, and time-stamped attendance queues.
+
+## Colors
+
+The palette is engineered for high-legibility tabular density, fast visual parsing, and unmistakable status communication.
+
+### Core Architecture
+- **Primary Indigo (`#4338CA` / `#4F46E5`):** Expresses institutional authority and executive control. Applied to primary CTAs, active navigation items, selected table rows, and key focus rings.
+- **Canvas Base (`#F8FAFC`):** A soft, cool off-white that minimizes glare over 8-hour administrative shifts.
+- **Card Surface (`#FFFFFF`):** High-contrast, clean breakout surfaces with fine structural framing.
+- **Border Frame (`#E2E8F0`):** Precise dividing line ensuring clear spatial containment without visual noise.
+
+### Functional Status Indicators
+School operations depend heavily on instant triaging. Status colors are systematically assigned:
+- **Emerald Green (`#10B981`, Container: `#ECFDF5`, Border: `#A7F3D0`):** Attendance verified, fees settled, student present, scanner confirmed.
+- **Amber Gold (`#F59E0B`, Container: `#FFFBEB`, Border: `#FDE68A`):** Tardy / late arrival, pending tuition payment, pending signature.
+- **Rose Red (`#F43F5E`, Container: `#FFF1F2`, Border: `#FECDD3`):** Unexcused absence, default/unpaid fees, disciplinary flag, identification mismatch.
+- **Sky Blue (`#0EA5E9`, Container: `#F0F9FF`, Border: `#BAE6FD`):** Real-time hardware status, active camera scanning, verified bio-metric feed, system synchronization.
+
+## Typography
+
+The design system relies on `Inter` across all interface tiers, supplemented by `JetBrains Mono` for identifier tags, roll numbers, biometric checksums, and timestamps.
+
+### Usage Standards
+- **Font Features:** Activate tabular figures `font-feature-settings: "tnum" on, "cv02" on, "cv03" on, "cv04" on` inside tables, attendance rates, grade cards, and financial tallies to prevent horizontal shifting when values change.
+- **Labels & Micro-data:** Micro-labels and table header tags utilize uppercase tracking with `label-sm` to guarantee quick vertical scans across wide sheets.
+- **Hierarchy Anchors:** High-level section headers strictly leverage medium to semibold weights rather than heavy black styles, sustaining an understated, executive layout rhythm.
+
+## Layout & Spacing
+
+The structural layout uses a responsive 12-column fluid grid system pinned to an 8px base rhythm.
+
+### Grid & Breakpoints
+- **Desktop (1280px+):** Fixed collapsible navigation rail (260px expanded, 72px icon-only), 12 columns, 24px gutters, 32px outer canvas margins. Multi-pane panels support split views (e.g., student registry list on the left, full student dossier or live face scanning feed on the right).
+- **Tablet (768px – 1279px):** 8 columns, 16px gutters, 24px margins. Navigation shifts to a persistent condensed rail or sliding drawer. Complex data grids switch to sticky-column mode.
+- **Mobile (<768px):** 4 columns, 16px gutters, 16px margins. Complex tabular records convert into stacked biographical profile cards.
+
+### Vertical Cadence
+- Density is optimized for information-dense workflows: inputs, table rows, and list items default to a compact 36px or standard 40px height.
+- Component groupings utilize `space-md` (16px), while internal card sections maintain `space-lg` (24px) padding.
+
+## Elevation & Depth
+
+Visual hierarchy uses a hybrid strategy combining crisp boundary lines (`#E2E8F0`) with subtle, diffused slate shadows. This preserves clear component edges in dense data environments while providing tactile elevation for active interactions.
+
+### Elevation Levels
+- **Level 0 (Flat Canvas):** `#F8FAFC` background. Used for the application foundation, sub-table headers, and inactive inputs.
+- **Level 1 (Crisp Card Surface):** Pure `#FFFFFF` fill with border `1px solid #E2E8F0` and ambient shadow:
+  `box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.05), 0 1px 2px -1px rgba(15, 23, 42, 0.03);`
+- **Level 2 (Dropdowns, Popovers & Hovered Cards):**
+  `box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.07), 0 2px 4px -2px rgba(15, 23, 42, 0.05);`
+  Border color shifts slightly to `#CBD5E1`.
+- **Level 3 (Modal Dialogs & Scanner Overlays):**
+  `box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.06);`
+  Includes an ambient backdrop filter: `backdrop-filter: blur(4px); background-color: rgba(15, 23, 42, 0.4);`
+
+## Shapes
+
+The design system implements `roundedness: 2` (base 0.5rem / 8px border radius). This balances modern approachability with structured geometric order.
+
+### Radius Scale Implementation
+- **Small Elements (Inputs, Buttons, Badges, Table Row Selectors):** `0.375rem` (6px) or `0.5rem` (8px). Maintains strict horizontal lines in dense table views.
+- **Standard Cards & Data Modules:** `0.75rem` (12px) to `1rem` (16px). Creates soft, identifiable modular boundaries.
+- **Modals, Floating Toolbars, and Camera Viewfinder Panes:** `1rem` (16px).
+- **Pill Badges & Avatar Indicators:** Fully rounded (`9999px`) for metric counts, attendance chips, and verified operational state tags.
+
+## Components
+
+### Buttons
+- **Primary:** Background `#4338CA`, text `#FFFFFF`, radius 8px, padding 8px 16px. Hover: `#3730A3`. Active: `#312E81`. Focus ring: 2px offset with `#4F46E5`.
+- **Secondary / Outline:** Background `#FFFFFF`, border `1px solid #E2E8F0`, text `#1E293B`. Hover: `#F8FAFC`, border `#CBD5E1`.
+- **Destructive:** Background `#FFF1F2`, border `1px solid #FECDD3`, text `#E11D48`. Hover: `#FEE2E2`.
+
+### Status Badges & Chips
+Status badges use a 3-part system: container, text, and optional indicator dot.
+- **Height & Padding:** 22px height, 8px horizontal padding, radius 9999px, font `label-sm`.
+- **Present / Paid:** Background `#ECFDF5`, text `#065F46`, border `1px solid #A7F3D0`. Dot: `#10B981`.
+- **Late / Pending:** Background `#FFFBEB`, text `#92400E`, border `1px solid #FDE68A`. Dot: `#F59E0B`.
+- **Absent / Unpaid:** Background `#FFF1F2`, text `#9F1239`, border `1px solid #FECDD3`. Dot: `#F43F5E`.
+- **Hardware / Scanner Verified:** Background `#F0F9FF`, text `#075985`, border `1px solid #BAE6FD`. Dot: `#0EA5E9`.
+
+### Input Fields & Controls
+- **Text Inputs:** Height 38px, background `#FFFFFF`, border `1px solid #E2E8F0`, padding 8px 12px, font `body-md`. Focus: border `#4F46E5`, outline `3px solid rgba(79, 70, 229, 0.15)`.
+- **Checkboxes & Radios:** 18px dimensions, border `1.5px solid #CBD5E1`, radius 4px (checkbox) / 50% (radio). Checked state: `#4338CA` with white icon.
+
+### Data Tables
+- **Header:** Height 36px, background `#F8FAFC`, border-bottom `1px solid #E2E8F0`, uppercase text in `label-sm` with color `#64748B`.
+- **Row:** Height 48px, background `#FFFFFF`, border-bottom `1px solid #F1F5F9`. Hover: background `#F8FAFC`. Selected: background `#EEF2FF`, border-bottom `1px solid #C7D2FE`.
+
+### Face Scanning Camera Preview Panel
+A domain-specific component for real-time computer vision attendance:
+- **Container:** Aspect ratio 16:9 or 4:3, background `#0F172A`, radius 16px, overflow hidden, relative positioning.
+- **Target Reticle:** Centered biometric guide box rendered in `#0EA5E9` with 2px stroke, animated pulse outline, and 12px corner brackets.
+- **Live Match Card:** Positioned at the bottom of the viewport with a translucent dark glass fill (`rgba(15, 23, 42, 0.75)`, `backdrop-filter: blur(8px)`), border `1px solid rgba(255, 255, 255, 0.1)`, displaying the matched student avatar, roll ID, and match confidence percentage in `#10B981`.

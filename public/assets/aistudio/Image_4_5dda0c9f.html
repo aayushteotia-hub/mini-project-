@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><title>Lama Dev SMS</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: 'class', theme: { extend: { 'colors': { 'on-tertiary-container': '#4ddda2', 'on-error-container': '#93000a', 'on-surface': '#0b1c30', 'outline-variant': '#c7c4d7', 'primary': '#2a14b4', 'on-background': '#0b1c30', 'on-secondary-fixed': '#001e2f', 'error-container': '#ffdad6', 'primary-fixed': '#e3dfff', 'on-tertiary-fixed': '#002113', 'inverse-surface': '#213145', 'secondary-fixed': '#c9e6ff', 'surface-container': '#e5eeff', 'surface-variant': '#d3e4fe', 'error': '#ba1a1a', 'surface-tint': '#5148d7', 'surface-bright': '#f8f9ff', 'secondary-fixed-dim': '#89ceff', 'on-tertiary-fixed-variant': '#005236', 'on-error': '#ffffff', 'inverse-on-surface': '#eaf1ff', 'on-primary-fixed': '#100069', 'surface-container-high': '#dce9ff', 'surface-dim': '#cbdbf5', 'on-surface-variant': '#464554', 'on-primary-container': '#c1beff', 'on-secondary': '#ffffff', 'primary-fixed-dim': '#c3c0ff', 'surface-container-lowest': '#ffffff', 'on-primary': '#ffffff', 'tertiary-fixed-dim': '#4edea3', 'primary-container': '#4338ca', 'background': '#f8f9ff', 'tertiary-container': '#005e3f', 'surface': '#f8f9ff', 'surface-container-low': '#eff4ff', 'secondary-container': '#39b8fd', 'on-primary-fixed-variant': '#372abf', 'secondary': '#006591', 'inverse-primary': '#c3c0ff', 'surface-container-highest': '#d3e4fe', 'on-tertiary': '#ffffff', 'tertiary': '#00442d', 'on-secondary-fixed-variant': '#004c6e', 'on-secondary-container': '#004666', 'outline': '#777586', 'tertiary-fixed': '#6ffbbe' }, 'borderRadius': { 'DEFAULT': '0.25rem', 'lg': '0.5rem', 'xl': '0.75rem', 'full': '9999px' }, 'spacing': { 'space-xs': '0.25rem', 'gutter': '1.5rem', 'space-lg': '1.5rem', 'space-xl': '2rem', 'space-md': '1rem', 'space-sm': '0.5rem', 'gutter-sm': '1rem', 'margin-sm': '1rem', 'margin': '2rem' }, 'fontFamily': { 'body-md': ['Inter'], 'display-lg': ['Inter'], 'headline-lg': ['Inter'], 'body-sm': ['Inter'], 'display-lg-mobile': ['Inter'], 'body-lg': ['Inter'], 'label-md': ['Inter'], 'label-sm': ['Inter'], 'headline-md': ['Inter'], 'headline-sm': ['Inter'], 'code-sm': ['JetBrains Mono'] }, 'fontSize': { 'body-md': ['14px', { 'lineHeight': '20px', 'letterSpacing': '0em', 'fontWeight': '400' }], 'display-lg': ['32px', { 'lineHeight': '40px', 'letterSpacing': '-0.025em', 'fontWeight': '700' }], 'headline-lg': ['24px', { 'lineHeight': '32px', 'letterSpacing': '-0.02em', 'fontWeight': '600' }], 'body-sm': ['13px', { 'lineHeight': '18px', 'letterSpacing': '0em', 'fontWeight': '400' }], 'display-lg-mobile': ['26px', { 'lineHeight': '34px', 'letterSpacing': '-0.02em', 'fontWeight': '700' }], 'body-lg': ['16px', { 'lineHeight': '24px', 'letterSpacing': '-0.005em', 'fontWeight': '400' }], 'label-md': ['12px', { 'lineHeight': '16px', 'letterSpacing': '0.02em', 'fontWeight': '600' }], 'label-sm': ['11px', { 'lineHeight': '14px', 'letterSpacing': '0.04em', 'fontWeight': '600' }], 'headline-md': ['20px', { 'lineHeight': '28px', 'letterSpacing': '-0.015em', 'fontWeight': '600' }], 'headline-sm': ['16px', { 'lineHeight': '24px', 'letterSpacing': '-0.01em', 'fontWeight': '600' }], 'code-sm': ['12px', { 'lineHeight': '16px', 'letterSpacing': '0em', 'fontWeight': '500' }] } } } };</script><style>@layer base{html,body{width:100vw;min-height:100vh;margin:0;padding:0;background-color:#f8f9ff;color:#0b1c30;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}#sms-drawer{transition:transform 0.3s cubic-bezier(0.16,1,0.3,1);}#sms-backdrop{transition:opacity 0.3s cubic-bezier(0.16,1,0.3,1);}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased flex flex-col min-h-screen relative selection:bg-primary-container selection:text-white"><header class="fixed top-0 w-full z-40 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-space-md flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><button aria-label="Open Navigation Menu" class="w-11 h-11 flex items-center justify-center rounded-lg text-on-surface-variant hover:text-on-surface active:bg-surface-container transition-colors" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-md">menu</span></button><div class="flex items-center gap-space-xs truncate"><img alt="Lama Dev School Management Logo" class="h-8 w-auto object-contain shrink-0" src="https://lh3.googleusercontent.com/aida/AEtjO1VmmZxAGsqVPi2sJPdn_TJ0E9SlBE6dIrg1QeQIkZ-2yk3HHBrSwUw_1s_F5RjU7VGwvfr8UH8qKoB-EDafFIUBFyWgIr82KW8AwFKTI_uU1KavJqvzl152qB0tCGy2pA8ZzJGm7ES6l5uX1ihzD8QoSucNKbixpU1CUTVrP1uSM3bCQO4848mVyh5fpaZ3geSOigwcmPVNtOVaW1DP8uBNX5w3HiVNu8CkqJ1TIyaUr7Qd0llu6DYx_g"/><div class="flex flex-col min-w-0"><span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate leading-tight">Lama Dev SMS</span><span class="font-label-sm text-label-sm text-on-surface-variant truncate font-medium leading-none">Attendance Hub</span></div></div></div><div class="flex items-center gap-space-xs shrink-0"><a aria-label="Notifications" class="w-11 h-11 relative flex items-center justify-center rounded-lg text-on-surface-variant hover:text-on-surface active:bg-surface-container transition-colors" data-path="announcements" href="#"><span class="material-symbols-outlined text-headline-md">notifications</span><span class="absolute top-2 right-2 min-w-[18px] h-[18px] px-1 rounded-full bg-error text-on-error font-label-sm text-[10px] leading-tight flex items-center justify-center font-bold">3</span></a><div class="w-11 h-11 flex items-center justify-center pl-1"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shadow-[0_1px_3px_rgba(0,0,0,0.1)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtMLIVv89ZHUvX76WJuwmALP47Xy5pDHMIdsoyapfnYKbTZ47jGzZSi3IonIzapIinBxmeexZFceU_9hTFEJ4cfD8R18SYBeqAx1gfEixx7Y3YK_1wpiAI08_3afR70T2Og_-hka9dLaO4AKLUx13DQOmbmrgSTygXcCpnWBeu0aMdZw9B7-LK1pgEmTmXBhrWiYwe-hlKSZfKwaOLWVoTBXGOF9OzvVWkWaMxTskkkF_M6vMUd6g"/></div></div></div></header><div class="fixed inset-0 z-50 bg-inverse-surface/40 backdrop-blur-sm pointer-events-none opacity-0" id="sms-backdrop" onclick="toggleDrawer()"></div><aside class="fixed top-0 left-0 bottom-0 z-50 w-[290px] max-w-[85vw] bg-surface-container-lowest shadow-[0_20px_25px_-5px_rgba(15,23,42,0.1)] -translate-x-full flex flex-col pt-safe pb-safe" id="sms-drawer"><div class="h-16 px-space-md flex items-center justify-between border-b border-surface-container"><div class="flex items-center gap-space-sm"><img alt="Lama Dev School Management Logo" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1VmmZxAGsqVPi2sJPdn_TJ0E9SlBE6dIrg1QeQIkZ-2yk3HHBrSwUw_1s_F5RjU7VGwvfr8UH8qKoB-EDafFIUBFyWgIr82KW8AwFKTI_uU1KavJqvzl152qB0tCGy2pA8ZzJGm7ES6l5uX1ihzD8QoSucNKbixpU1CUTVrP1uSM3bCQO4848mVyh5fpaZ3geSOigwcmPVNtOVaW1DP8uBNX5w3HiVNu8CkqJ1TIyaUr7Qd0llu6DYx_g"/><span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Lama Dev SMS</span></div><button aria-label="Close Drawer" class="w-11 h-11 flex items-center justify-center rounded-lg text-on-surface-variant hover:text-on-surface active:bg-surface-container" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-md">close</span></button></div><div class="flex-1 overflow-y-auto px-space-md py-space-sm space-y-space-md"><div class="space-y-1"><p class="px-space-sm font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Main</p><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface hover:bg-surface-container transition-colors" data-path="dashboard" href="#" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-sm text-primary-container">dashboard</span><span>Dashboard</span></a></div><div class="space-y-1"><p class="px-space-sm font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Academic Management</p><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface hover:bg-surface-container transition-colors" data-path="students" href="#" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-sm text-on-surface-variant">school</span><span>Students</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface hover:bg-surface-container transition-colors" data-path="teachers" href="#" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-sm text-on-surface-variant">badge</span><span>Teachers</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface hover:bg-surface-container transition-colors" data-path="classes" href="#" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-sm text-on-surface-variant">meeting_room</span><span>Classes</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface hover:bg-surface-container transition-colors" data-path="subjects" href="#" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-sm text-on-surface-variant">auto_stories</span><span>Subjects</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface hover:bg-surface-container transition-colors" data-path="exams-and-results" href="#" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-sm text-on-surface-variant">fact_check</span><span>Exams &amp; Results</span></a><a class="flex items-center justify-between px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface hover:bg-surface-container transition-colors" data-path="attendance-hub" href="#" onclick="toggleDrawer()"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-headline-sm text-on-surface-variant">person_check</span><span>Attendance</span></div><span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-[10px] font-bold tracking-wide uppercase">Face AI</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface hover:bg-surface-container transition-colors" data-path="timetable" href="#" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-sm text-on-surface-variant">calendar_month</span><span>Timetable</span></a></div><div class="space-y-1"><p class="px-space-sm font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Administration</p><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface hover:bg-surface-container transition-colors" data-path="fees-and-payments" href="#" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-sm text-on-surface-variant">account_balance_wallet</span><span>Fees &amp; Payments</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface hover:bg-surface-container transition-colors" data-path="announcements" href="#" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-sm text-on-surface-variant">campaign</span><span>Announcements</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface hover:bg-surface-container transition-colors" data-path="reports" href="#" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-sm text-on-surface-variant">analytics</span><span>Reports</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface hover:bg-surface-container transition-colors" data-path="user-management" href="#" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-sm text-on-surface-variant">manage_accounts</span><span>User Management</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface hover:bg-surface-container transition-colors" data-path="settings" href="#" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-sm text-on-surface-variant">settings</span><span>Settings</span></a></div></div><div class="p-space-md border-t border-surface-container flex items-center gap-space-sm"><img alt="Profile" class="w-9 h-9 rounded-full object-cover shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtMLIVv89ZHUvX76WJuwmALP47Xy5pDHMIdsoyapfnYKbTZ47jGzZSi3IonIzapIinBxmeexZFceU_9hTFEJ4cfD8R18SYBeqAx1gfEixx7Y3YK_1wpiAI08_3afR70T2Og_-hka9dLaO4AKLUx13DQOmbmrgSTygXcCpnWBeu0aMdZw9B7-LK1pgEmTmXBhrWiYwe-hlKSZfKwaOLWVoTBXGOF9OzvVWkWaMxTskkkF_M6vMUd6g"/><div class="flex flex-col min-w-0"><span class="font-label-md text-label-md text-on-surface font-semibold truncate">Admin Console</span><span class="font-label-sm text-label-sm text-on-surface-variant truncate">superadmin@lamadev.edu</span></div></div></aside><main class="flex-1 flex flex-col relative w-full pt-16 pb-20 bg-surface min-h-[calc(100vh-4rem)]"><div class="flex flex-col w-full px-space-md py-space-sm space-y-space-md">
+<!-- Interactive Toast Notification Banner (Simulated Success Event) -->
+<div class="w-full bg-tertiary-container text-on-tertiary-container px-space-md py- space-sm rounded-xl shadow-md flex items-start gap-space-sm transition-all duration-300" id="attendance-toast">
+<span class="material-symbols-outlined text-headline-sm shrink-0 mt-0.5 text-on-tertiary-container" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm font-semibold text-on-tertiary-container">Attendance Recorded</span>
+<button aria-label="Dismiss" class="p-1 text-on-tertiary-container hover:opacity-80 active:scale-95 transition-transform" onclick="dismissToast()">
+<span class="material-symbols-outlined text-body-lg">close</span>
+</button>
+</div>
+<p class="font-body-sm text-body-sm text-on-tertiary-container opacity-95 mt-0.5">
+        Success: Attendance Marked Successfully.
+      </p>
+<div class="mt-1 flex items-center gap-1 font-code-sm text-code-sm text-on-tertiary-container opacity-85">
+<span class="material-symbols-outlined text-[13px]">fingerprint</span>
+<span class="truncate">Key: STU_0842-CLS_10A-MATH301-S03-20241018</span>
+</div>
+</div>
+</div>
+<!-- Section 1: Dashboard Summary Header -->
+<div class="space-y-space-sm">
+<!-- 4 Summary Metric Pills -->
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="bg-surface-container-lowest p-space-sm rounded-xl shadow-sm flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-primary-container">
+<span class="material-symbols-outlined text-headline-md">groups</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-sm text-label-sm text-on-surface-variant font-medium">Total Enrolled</p>
+<p class="font-headline-md text-headline-md font-bold text-on-surface">38</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-sm rounded-xl shadow-sm flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-tertiary-fixed flex items-center justify-center shrink-0 text-on-tertiary-fixed">
+<span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;">how_to_reg</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-sm text-label-sm text-on-surface-variant font-medium">Present Today</p>
+<div class="flex items-baseline gap-1">
+<span class="font-headline-md text-headline-md font-bold text-on-surface">34</span>
+<span class="font-label-sm text-label-sm text-on-tertiary-fixed-variant font-semibold">90%</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-sm rounded-xl shadow-sm flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-error-container flex items-center justify-center shrink-0 text-on-error-container">
+<span class="material-symbols-outlined text-headline-md">person_off</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-sm text-label-sm text-on-surface-variant font-medium">Absent</p>
+<div class="flex items-baseline gap-1">
+<span class="font-headline-md text-headline-md font-bold text-on-surface">3</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">/ 1 Late</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-sm rounded-xl shadow-sm flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-secondary-fixed flex items-center justify-center shrink-0 text-on-secondary-fixed">
+<span class="material-symbols-outlined text-headline-md">insights</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-sm text-label-sm text-on-surface-variant font-medium">Attendance Rate</p>
+<p class="font-headline-md text-headline-md font-bold text-secondary">89.5%</p>
+</div>
+</div>
+</div>
+<!-- Active Session Selector & Information Banner -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm space-y-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-bold text-secondary">Live Academic Session</span>
+</div>
+<button class="px-space-sm py-1 rounded-full bg-primary-fixed text-on-primary-fixed hover:bg-primary-fixed-dim active:scale-95 transition-all font-label-sm text-label-sm font-semibold flex items-center gap-1 shadow-sm" onclick="markAllPresentAction()">
+<span class="material-symbols-outlined text-[14px]">done_all</span>
+<span>Mark All Present</span>
+</button>
+</div>
+<!-- Selector Meta Details Grid -->
+<div class="bg-surface-container-low p-space-sm rounded-lg space-y-2">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="min-w-0">
+<div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-body-md text-primary-container">meeting_room</span>
+<span class="font-headline-sm text-headline-sm font-bold truncate">Grade 10 - Section A</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate ml-5">Advanced Mathematics (MATH-301)</p>
+</div>
+<span class="px-2 py-0.5 rounded-md bg-surface-container text-on-surface-variant font-label-sm text-label-sm shrink-0">Sec-A</span>
+</div>
+<div class="flex flex-wrap items-center gap-y-1 gap-x-3 pt-1 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-outline">badge</span>
+<span class="truncate">Dr. Marcus Hughes</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-outline">today</span>
+<span>Today, Oct 18, 2024</span>
+</div>
+<div class="flex items-center gap-1 text-primary-container font-semibold">
+<span class="material-symbols-outlined text-[15px]">schedule</span>
+<span>Lecture 03 (10:15 - 11:00 AM)</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 2: Dual Attendance Method Switcher Tab -->
+<div class="bg-surface-container p-1 rounded-xl flex items-center shadow-inner">
+<button class="flex-1 py-2 rounded-lg font-label-md text-label-md font-semibold flex items-center justify-center gap-1.5 transition-all duration-200 bg-surface-container-lowest text-primary shadow-sm" id="tab-btn-face" onclick="switchMethodTab('face')">
+<span class="material-symbols-outlined text-headline-sm">center_focus_strong</span>
+<span>Face Scanner (AI)</span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+</button>
+<button class="flex-1 py-2 rounded-lg font-label-md text-label-md font-semibold flex items-center justify-center gap-1.5 transition-all duration-200 text-on-surface-variant hover:text-on-surface" id="tab-btn-roll" onclick="switchMethodTab('roll')">
+<span class="material-symbols-outlined text-headline-sm">pin</span>
+<span>Roll Number (Manual)</span>
+</button>
+</div>
+<!-- Section 3: Face Scanner Interface Container -->
+<div class="space-y-space-md" id="method-face-view">
+<!-- High-tech Camera Preview Simulated Viewport -->
+<div class="relative w-full aspect-[4/3] rounded-2xl bg-inverse-surface overflow-hidden shadow-xl flex flex-col justify-between p-space-md">
+<!-- Simulated Camera Viewport Background with Ambient Glow -->
+<div class="absolute inset-0 opacity-40 bg-cover bg-center" data-alt="A medium close-up photograph of a classroom hallway background with soft out-of-focus students under cool studio lighting, modern minimalist high-tech atmosphere, deep navy and slate tones." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBCTQHCJzDWaF4_unrFak33nRso45q2Z0iULwrSAWMR5goSJzmp1coBVFtibZ98GoFUnc4bqsHBvkgy97U7iRB413WBV3qVKmQ4fqq6LcBfmloY7iwZQfd9hpNQjYPWZGOt9KTEAMJeknLhlzEMyc7ujhRCjeoXMnoZIvqjdMG68Q9AA2QaMUtVSBG-89PW-T6S_yZDZqyWX3wGo-P7ZWBcvI0cpmoxXV82tDXrKuHiisP9u81qE1U')"></div>
+<!-- Scanline Dynamic Wave Overlay -->
+<div class="absolute inset-x-0 h-1 bg-gradient-to-r from-transparent via-secondary-container to-transparent opacity-75 shadow-[0_0_12px_#39b8fd] animate-bounce"></div>
+<!-- Live Status Pill & Minor Project Tag Header -->
+<div class="relative z-10 flex items-center justify-between">
+<div class="px-2.5 py-1 rounded-full bg-inverse-surface/85 backdrop-blur-md shadow-sm flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim animate-ping"></span>
+<span class="font-label-sm text-label-sm font-bold text-inverse-on-surface tracking-wide">CAMERA ACTIVE</span>
+</div>
+<div class="px-2 py-0.5 rounded-full bg-primary-container/80 backdrop-blur-sm text-on-primary font-code-sm text-[10px] tracking-tight">
+          30 FPS • 1080p
+        </div>
+</div>
+<!-- Biometric Reticle & Corner Targeting Brackets -->
+<div class="relative z-10 flex-1 flex items-center justify-center py-2">
+<div class="relative w-48 h-48 max-w-[70%] max-h-[80%] rounded-xl flex items-center justify-center">
+<!-- Top Left Bracket -->
+<div class="absolute top-0 left-0 w-6 h-6 border-t-4 border-l-4 border-secondary-container rounded-tl-lg"></div>
+<!-- Top Right Bracket -->
+<div class="absolute top-0 right-0 w-6 h-6 border-t-4 border-r-4 border-secondary-container rounded-tr-lg"></div>
+<!-- Bottom Left Bracket -->
+<div class="absolute bottom-0 left-0 w-6 h-6 border-b-4 border-l-4 border-secondary-container rounded-bl-lg"></div>
+<!-- Bottom Right Bracket -->
+<div class="absolute bottom-0 right-0 w-6 h-6 border-b-4 border-r-4 border-secondary-container rounded-tr-lg"></div>
+<!-- Pulsing Facial Oval Frame -->
+<div class="w-36 h-44 rounded-full border-2 border-dashed border-secondary-container/60 animate-pulse flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary-container text-4xl opacity-40">face</span>
+</div>
+<!-- Real-Time Detection Pill -->
+<div class="absolute -bottom-3 px-3 py-0.5 rounded-full bg-inverse-surface/90 backdrop-blur-md text-on-tertiary-container font-label-sm text-[11px] font-bold flex items-center gap-1 shadow-md">
+<span class="material-symbols-outlined text-[13px]">verified</span>
+<span>Target Locked: 98.7%</span>
+</div>
+</div>
+</div>
+<!-- Viewport Bottom Live Match Pill -->
+<div class="relative z-10 bg-inverse-surface/85 backdrop-blur-md rounded-xl p-2.5 flex items-center justify-between text-inverse-on-surface">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-headline-sm text-tertiary-fixed-dim">sensors</span>
+<div class="truncate">
+<p class="font-label-sm text-label-sm text-secondary-fixed truncate font-semibold">Face Vector: FV_88419_MATCH</p>
+<p class="font-label-sm text-[10px] text-inverse-on-surface/80 truncate">Latent Distance: 0.0142 | Threshold: PASS</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary-fixed-dim font-bold bg-tertiary-container/40 px-2 py-0.5 rounded">AUTO MATCH</span>
+</div>
+</div>
+<!-- Demonstration Notice -->
+<div class="flex items-center gap-2 px-space-sm py-1.5 rounded-lg bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-body-md text-primary-container">bolt</span>
+<span class="truncate">Simulated Recognition Workflow (Minor Project Demonstration)</span>
+</div>
+<!-- Camera Control Buttons Toolbar -->
+<div class="grid grid-cols-2 gap-space-sm">
+<button class="h-10 px-space-sm rounded-lg bg-primary-container text-on-primary hover:bg-primary font-label-md text-label-md font-semibold flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition-all" onclick="restartScannerSimulation()">
+<span class="material-symbols-outlined text-headline-sm">videocam</span>
+<span>Start Scanner</span>
+</button>
+<button class="h-10 px-space-sm rounded-lg bg-surface-container-high text-on-surface hover:bg-surface-variant font-label-md text-label-md font-semibold flex items-center justify-center gap-1.5 active:scale-95 transition-all" onclick="stopScannerSimulation()">
+<span class="material-symbols-outlined text-headline-sm">videocam_off</span>
+<span>Stop Scanner</span>
+</button>
+<button class="h-10 px-space-sm rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container font-label-md text-label-md font-semibold flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition-all" onclick="retryScanSimulation()">
+<span class="material-symbols-outlined text-headline-sm text-secondary">refresh</span>
+<span>Retry Target</span>
+</button>
+<button class="h-10 px-space-sm rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container font-label-md text-label-md font-semibold flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition-all" onclick="switchMethodTab('roll')">
+<span class="material-symbols-outlined text-headline-sm text-primary">keyboard</span>
+<span>Use Roll No.</span>
+</button>
+</div>
+<!-- Match Identification Preview & Teacher Verification Card -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-md shadow-md space-y-space-md transition-all" id="match-card">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-headline-sm text-tertiary-container" style="font-variation-settings: 'FILL' 1;">how_to_reg</span>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">Candidate Identified</span>
+</div>
+<div class="px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-bold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
+<span>98.7% Confident</span>
+</div>
+</div>
+<!-- Student Biographical Dossier Snippet -->
+<div class="flex items-center gap-space-md bg-surface-container-low p-space-sm rounded-xl">
+<img class="w-16 h-16 rounded-xl object-cover shadow-sm shrink-0" data-alt="Clear modern passport-style portrait of high school student Ethan Rodriguez, smart casual attire, soft natural daylight with subtle campus background, crisp focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1HsAc_EvtczKi9pZpd4chRWM4aQK6lzLfwPufFjBgIDIbAGc8IC7axkOLWJldOwrgsiGyI00RIT6izPVnkyZVCAORX3u7dAzVYVRiviiLlRT_tXUHjh3YCxOeD-rLB-cqEp09TPWlIfO2exESVPVdJsgFAbTxZc0j92X-M0f6SnZXlCw2hFbGbT4k8F-hyRtj2H0CScsLq1zSu2wOygrKASdsYEQYglqKX7OC0cN6snDti_OLQKc"/>
+<div class="min-w-0 flex-1">
+<div class="flex items-center gap-1.5">
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface truncate">Ethan Rodriguez</h3>
+<span class="material-symbols-outlined text-body-md text-secondary" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<p class="font-code-sm text-code-sm text-primary font-semibold truncate">UNIV-2024-0842</p>
+<div class="flex items-center gap-2 mt-1">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-[11px] font-semibold">Grade 10-A</span>
+<span class="font-label-sm text-[11px] text-on-surface-variant">Roll #14</span>
+</div>
+</div>
+</div>
+<!-- Session Verification Details Meta -->
+<div class="space-y-1.5 text-on-surface-variant font-body-sm text-body-sm bg-surface-container-lowest p-1">
+<div class="flex items-center justify-between">
+<span class="text-outline">Session Verification:</span>
+<span class="font-medium text-on-surface">Lecture 03 • Dr. Marcus Hughes</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-outline">Timestamp:</span>
+<span class="font-medium text-on-surface">Oct 18, 2024 • 10:24 AM</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-outline">Capture Method:</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-[11px] font-semibold">Face Scanner</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-outline">Authorization:</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-[11px] font-semibold">Teacher Verified</span>
+</div>
+</div>
+<!-- Duplicate Prevention Check Badge -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-start gap-2">
+<span class="material-symbols-outlined text-tertiary-container text-body-lg shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;">task_alt</span>
+<div class="min-w-0">
+<p class="font-label-sm text-label-sm font-bold text-on-surface">Duplicate Check Passed</p>
+<p class="font-label-sm text-[11px] text-on-surface-variant leading-relaxed">
+            Verified: No existing record for Ethan Rodriguez in MATH-301 Session 3 today. Uniqueness constraint validated.
+          </p>
+</div>
+</div>
+<!-- Status Selector Pills -->
+<div class="space-y-1.5">
+<label class="font-label-sm text-label-sm font-semibold text-on-surface">Record Status</label>
+<div class="grid grid-cols-4 gap-1.5">
+<button class="status-btn py-1.5 rounded-lg bg-tertiary-container text-on-tertiary-container font-label-sm text-label-sm font-bold shadow-sm transition-all text-center" onclick="selectStatus(this, 'present')" type="button">
+            Present
+          </button>
+<button class="status-btn py-1.5 rounded-lg bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-medium transition-all text-center hover:bg-surface-variant" onclick="selectStatus(this, 'late')" type="button">
+            Late
+          </button>
+<button class="status-btn py-1.5 rounded-lg bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-medium transition-all text-center hover:bg-surface-variant" onclick="selectStatus(this, 'excused')" type="button">
+            Excused
+          </button>
+<button class="status-btn py-1.5 rounded-lg bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-medium transition-all text-center hover:bg-surface-variant" onclick="selectStatus(this, 'absent')" type="button">
+            Absent
+          </button>
+</div>
+</div>
+<!-- Action Confirmation Buttons -->
+<div class="space-y-space-sm pt-1">
+<button class="w-full h-11 rounded-xl bg-primary-container text-on-primary hover:bg-primary active:scale-[0.99] transition-all font-headline-sm text-headline-sm font-bold flex items-center justify-center gap-2 shadow-md" onclick="confirmAttendanceAction()">
+<span class="material-symbols-outlined text-headline-md">check_circle</span>
+<span>Confirm Student &amp; Mark Attendance</span>
+</button>
+<button class="w-full h-10 rounded-xl bg-surface-container text-on-surface-variant hover:bg-surface-variant active:scale-[0.99] transition-all font-label-md text-label-md font-semibold flex items-center justify-center gap-1.5" onclick="retryScanSimulation()">
+<span class="material-symbols-outlined text-body-lg">close</span>
+<span>Cancel / Scan Again</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Section 4: Option 2 Manual Roll Number Search Drawer Preview -->
+<div class="hidden space-y-space-md" id="method-roll-view">
+<div class="bg-surface-container-lowest p-space-md rounded-2xl shadow-md space-y-space-md">
+<div class="flex items-center gap-2">
+<div class="w-9 h-9 rounded-lg bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined text-headline-sm">pin</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Manual Roll Entry</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Fallback identifier search for enrolled students</p>
+</div>
+</div>
+<div class="space-y-space-sm">
+<label class="font-label-sm text-label-sm font-semibold text-on-surface" for="roll-input">Enter University Roll Number</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-headline-sm text-outline">badge</span>
+<input class="w-full h-11 pl-10 pr-space-md rounded-xl bg-surface-container-low font-code-sm text-body-md text-on-surface placeholder:text-outline focus:bg-surface-container-lowest outline-none shadow-inner" id="roll-input" placeholder="e.g. UNIV-2024-0843" type="text" value="UNIV-2024-0843"/>
+</div>
+<button class="w-full h-11 rounded-xl bg-primary-container text-on-primary hover:bg-primary active:scale-[0.99] font-headline-sm text-headline-sm font-semibold flex items-center justify-center gap-2 shadow-sm transition-all" onclick="simulateRollSearch()">
+<span class="material-symbols-outlined text-headline-sm">search</span>
+<span>Search Student</span>
+</button>
+</div>
+<!-- Quick Roll Number Suggester Badges -->
+<div class="pt-2">
+<p class="font-label-sm text-label-sm text-on-surface-variant font-medium mb-1.5">Unmarked in this class:</p>
+<div class="flex flex-wrap gap-1.5">
+<button class="px-2.5 py-1 rounded-lg bg-surface-container text-on-surface font-code-sm text-[11px] font-semibold hover:bg-surface-variant active:scale-95" onclick="setRollField('UNIV-2024-0843')">UNIV-2024-0843 (Maya Lin)</button>
+<button class="px-2.5 py-1 rounded-lg bg-surface-container text-on-surface font-code-sm text-[11px] font-semibold hover:bg-surface-variant active:scale-95" onclick="setRollField('UNIV-2024-0844')">UNIV-2024-0844 (Devon Ross)</button>
+<button class="px-2.5 py-1 rounded-lg bg-surface-container text-on-surface font-code-sm text-[11px] font-semibold hover:bg-surface-variant active:scale-95" onclick="setRollField('UNIV-2024-0847')">UNIV-2024-0847 (Sara Khan)</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 5: Recent Attendance Log Table (Mobile Card List) -->
+<div class="space-y-space-sm pt-2">
+<!-- Header with Search & Status Chips -->
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Recent Attendance Log</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">MATH-301 • Oct 18 Session Records</p>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-code-sm text-code-sm font-bold">4 / 38</span>
+</div>
+<!-- Quick Search Field -->
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-headline-sm text-outline">search</span>
+<input class="w-full h-10 pl-10 pr-space-md rounded-xl bg-surface-container-lowest font-body-sm text-body-sm text-on-surface placeholder:text-outline shadow-sm outline-none" id="log-search-input" onkeyup="filterLog()" placeholder="Search by student name or roll..." type="text"/>
+</div>
+<!-- Filter Pills by Status -->
+<div class="flex items-center gap-1.5 overflow-x-auto py-1">
+<button class="filter-tab px-3 py-1 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm font-semibold shrink-0" onclick="filterByStatus('all')">All (4)</button>
+<button class="filter-tab px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-semibold shrink-0 hover:bg-surface-variant" onclick="filterByStatus('present')">Present (2)</button>
+<button class="filter-tab px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-semibold shrink-0 hover:bg-surface-variant" onclick="filterByStatus('late')">Late (1)</button>
+<button class="filter-tab px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-semibold shrink-0 hover:bg-surface-variant" onclick="filterByStatus('absent')">Absent (1)</button>
+</div>
+<!-- Log Card Rows -->
+<div class="space-y-space-sm" id="attendance-log-container">
+<!-- Record 1: Ethan Rodriguez -->
+<div class="log-item bg-surface-container-lowest p-space-sm rounded-xl shadow-sm flex items-center justify-between gap-space-sm" data-name="Ethan Rodriguez" data-roll="UNIV-2024-0842" data-status="present">
+<div class="flex items-center gap-space-sm min-w-0">
+<img class="w-11 h-11 rounded-lg object-cover shrink-0 shadow-sm" data-alt="Portrait of high school student Ethan Rodriguez smiling warmly against a soft classroom backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaS6mBXqyyMNMCtpB0m1YE5PIqAKocsOpthKQh5PKawZsBtFLZgaY5A4thtu3oCuKx2wl-PNsMx5WoTge2ee1PKWKypwKAbmAUV93-GS056NhisUmeXK2ORaHdijSv47aHX5IXX5w6rtHPUPVyEp4DB5cO8cpijMI0Jy-lWFIuCjbuzdY-8DsCueKTgtsbZQRJD8mN8Q6lY5F-ZGJE4uhlWJAxj4m_h46TQ8796URPCGwI2dZiwe8"/>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-body-lg font-bold text-on-surface truncate">Ethan Rodriguez</span>
+<span class="material-symbols-outlined text-[15px] text-tertiary-container" style="font-variation-settings: 'FILL' 1;" title="Teacher Verified">check_circle</span>
+</div>
+<p class="font-code-sm text-[11px] text-on-surface-variant font-medium">UNIV-2024-0842 • 10:24 AM</p>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="px-1.5 py-0.2 rounded bg-secondary-fixed text-on-secondary-fixed font-label-sm text-[10px] font-semibold">Face Scanner</span>
+<span class="font-label-sm text-[10px] text-outline">Verified</span>
+</div>
+</div>
+</div>
+<div class="shrink-0 text-right">
+<span class="px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-bold inline-flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
+<span>Present</span>
+</span>
+</div>
+</div>
+<!-- Record 2: Sophia Chen -->
+<div class="log-item bg-surface-container-lowest p-space-sm rounded-xl shadow-sm flex items-center justify-between gap-space-sm" data-name="Sophia Chen" data-roll="UNIV-2024-0819" data-status="present">
+<div class="flex items-center gap-space-sm min-w-0">
+<img class="w-11 h-11 rounded-lg object-cover shrink-0 shadow-sm" data-alt="Portrait of female student Sophia Chen with glasses in bright high school environment, natural lighting, cheerful expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNYcypZkdjF7S3lb7l5MxGNKebpRy5NJqKbSaL2hyiHC6Kn1GV7PAPlPuLx7k7KcFD3AKHGJq_HKapp7bO_hkqla_FAsfjgdGn7KqAOgOzjmrHS--KC4KYAjzIgJaWfUBBrgngx9kQRyrWlXVMjUXR3B7ignmR-sCSi_CaCHagi6IWqReW_c0pEwDkdPRt7Q1OcdGXcSmrh016hvlpvrcSiknFymSHYpMYgSFYjb1LprMxVEFJNw8"/>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-body-lg font-bold text-on-surface truncate">Sophia Chen</span>
+<span class="material-symbols-outlined text-[15px] text-tertiary-container" style="font-variation-settings: 'FILL' 1;" title="Teacher Verified">check_circle</span>
+</div>
+<p class="font-code-sm text-[11px] text-on-surface-variant font-medium">UNIV-2024-0819 • 10:21 AM</p>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="px-1.5 py-0.2 rounded bg-secondary-fixed text-on-secondary-fixed font-label-sm text-[10px] font-semibold">Face Scanner</span>
+<span class="font-label-sm text-[10px] text-outline">Verified</span>
+</div>
+</div>
+</div>
+<div class="shrink-0 text-right">
+<span class="px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-bold inline-flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
+<span>Present</span>
+</span>
+</div>
+</div>
+<!-- Record 3: Liam O'Connor -->
+<div class="log-item bg-surface-container-lowest p-space-sm rounded-xl shadow-sm flex items-center justify-between gap-space-sm" data-name="Liam O'Connor" data-roll="UNIV-2024-0799" data-status="late">
+<div class="flex items-center gap-space-sm min-w-0">
+<img class="w-11 h-11 rounded-lg object-cover shrink-0 shadow-sm" data-alt="Portrait of male high school student Liam O'Connor wearing casual collared shirt, indoor library background, subtle daylight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABqWuapgwIUIXaednXDiv8Mx41vfG7MmTjbOs7fWUecBqFz-mUGXYFX4rLYJsOq38PXCMV-YbaDAhdLQkf5mU87MfABmU8lADpHY2yOxIFwXa5a1TSff3wgPQTcd2bhKfarSEAHDM-J6Cuz5cdF1p8af8pxZ7_8YFwvS1NfDpq0ycuPDzEpxMOXMxcqQsQevsyH39yoD7UoaUIMT-BsT4lLynjyF7zwrPQrEiD9k_aXMMTDoedhH8"/>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-body-lg font-bold text-on-surface truncate">Liam O'Connor</span>
+<span class="material-symbols-outlined text-[15px] text-tertiary-container" style="font-variation-settings: 'FILL' 1;" title="Teacher Verified">check_circle</span>
+</div>
+<p class="font-code-sm text-[11px] text-on-surface-variant font-medium">UNIV-2024-0799 • 10:18 AM</p>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-[10px] font-semibold">Roll Number</span>
+<span class="font-label-sm text-[10px] text-outline">Verified</span>
+</div>
+</div>
+</div>
+<div class="shrink-0 text-right">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-bold inline-flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+<span>Late (12m)</span>
+</span>
+</div>
+</div>
+<!-- Record 4: Chloe Bennett -->
+<div class="log-item bg-surface-container-lowest p-space-sm rounded-xl shadow-sm flex items-center justify-between gap-space-sm" data-name="Chloe Bennett" data-roll="UNIV-2024-0850" data-status="absent">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-11 h-11 rounded-lg bg-surface-container flex items-center justify-center text-outline shrink-0">
+<span class="material-symbols-outlined text-headline-sm">person</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-body-lg font-bold text-on-surface truncate">Chloe Bennett</span>
+</div>
+<p class="font-code-sm text-[11px] text-on-surface-variant font-medium">UNIV-2024-0850 • --</p>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="px-1.5 py-0.2 rounded bg-error-container text-on-error-container font-label-sm text-[10px] font-semibold">Unexcused</span>
+</div>
+</div>
+</div>
+<div class="shrink-0 text-right">
+<span class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-bold inline-flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+<span>Absent</span>
+</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Client-side Interactive Behaviors -->
+<script>
+  function switchMethodTab(tab) {
+    const faceView = document.getElementById('method-face-view');
+    const rollView = document.getElementById('method-roll-view');
+    const btnFace = document.getElementById('tab-btn-face');
+    const btnRoll = document.getElementById('tab-btn-roll');
+
+    if (tab === 'face') {
+      faceView.classList.remove('hidden');
+      rollView.classList.add('hidden');
+      btnFace.className = "flex-1 py-2 rounded-lg font-label-md text-label-md font-semibold flex items-center justify-center gap-1.5 transition-all duration-200 bg-surface-container-lowest text-primary shadow-sm";
+      btnRoll.className = "flex-1 py-2 rounded-lg font-label-md text-label-md font-semibold flex items-center justify-center gap-1.5 transition-all duration-200 text-on-surface-variant hover:text-on-surface";
+    } else {
+      faceView.classList.add('hidden');
+      rollView.classList.remove('hidden');
+      btnRoll.className = "flex-1 py-2 rounded-lg font-label-md text-label-md font-semibold flex items-center justify-center gap-1.5 transition-all duration-200 bg-surface-container-lowest text-primary shadow-sm";
+      btnFace.className = "flex-1 py-2 rounded-lg font-label-md text-label-md font-semibold flex items-center justify-center gap-1.5 transition-all duration-200 text-on-surface-variant hover:text-on-surface";
+    }
+  }
+
+  function setRollField(val) {
+    const inp = document.getElementById('roll-input');
+    if (inp) {
+      inp.value = val;
+      inp.focus();
+    }
+  }
+
+  function simulateRollSearch() {
+    const inp = document.getElementById('roll-input');
+    const toast = document.getElementById('attendance-toast');
+    if (toast && inp) {
+      toast.classList.remove('opacity-0', 'pointer-events-none', '-translate-y-2');
+      toast.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  function dismissToast() {
+    const toast = document.getElementById('attendance-toast');
+    if (toast) {
+      toast.classList.add('opacity-0', 'pointer-events-none', '-translate-y-2');
+    }
+  }
+
+  function selectStatus(btn, status) {
+    const buttons = document.querySelectorAll('.status-btn');
+    buttons.forEach(b => {
+      b.className = "status-btn py-1.5 rounded-lg bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-medium transition-all text-center hover:bg-surface-variant";
+    });
+
+    if (status === 'present') {
+      btn.className = "status-btn py-1.5 rounded-lg bg-tertiary-container text-on-tertiary-container font-label-sm text-label-sm font-bold shadow-sm transition-all text-center";
+    } else if (status === 'late') {
+      btn.className = "status-btn py-1.5 rounded-lg bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-bold shadow-sm transition-all text-center";
+    } else if (status === 'absent') {
+      btn.className = "status-btn py-1.5 rounded-lg bg-error-container text-on-error-container font-label-sm text-label-sm font-bold shadow-sm transition-all text-center";
+    } else {
+      btn.className = "status-btn py-1.5 rounded-lg bg-surface-variant text-on-surface font-label-sm text-label-sm font-bold shadow-sm transition-all text-center";
+    }
+  }
+
+  function confirmAttendanceAction() {
+    const toast = document.getElementById('attendance-toast');
+    if (toast) {
+      toast.classList.remove('opacity-0', 'pointer-events-none', '-translate-y-2');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  function retryScanSimulation() {
+    const card = document.getElementById('match-card');
+    if (card) {
+      card.classList.add('opacity-50', 'scale-[0.98]');
+      setTimeout(() => {
+        card.classList.remove('opacity-50', 'scale-[0.98]');
+      }, 400);
+    }
+  }
+
+  function stopScannerSimulation() {
+    const card = document.getElementById('match-card');
+    if (card) {
+      card.classList.add('opacity-40');
+    }
+  }
+
+  function restartScannerSimulation() {
+    const card = document.getElementById('match-card');
+    if (card) {
+      card.classList.remove('opacity-40');
+    }
+  }
+
+  function markAllPresentAction() {
+    const toast = document.getElementById('attendance-toast');
+    if (toast) {
+      toast.classList.remove('opacity-0', 'pointer-events-none', '-translate-y-2');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  function filterByStatus(status) {
+    const tabs = document.querySelectorAll('.filter-tab');
+    tabs.forEach(t => {
+      t.className = "filter-tab px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-semibold shrink-0 hover:bg-surface-variant";
+    });
+    event.target.className = "filter-tab px-3 py-1 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm font-semibold shrink-0";
+
+    const items = document.querySelectorAll('.log-item');
+    items.forEach(item => {
+      if (status === 'all' || item.getAttribute('data-status') === status) {
+        item.classList.remove('hidden');
+      } else {
+        item.classList.add('hidden');
+      }
+    });
+  }
+
+  function filterLog() {
+    const term = document.getElementById('log-search-input').value.toLowerCase();
+    const items = document.querySelectorAll('.log-item');
+    items.forEach(item => {
+      const name = (item.getAttribute('data-name') || '').toLowerCase();
+      const roll = (item.getAttribute('data-roll') || '').toLowerCase();
+      if (name.includes(term) || roll.includes(term)) {
+        item.classList.remove('hidden');
+      } else {
+        item.classList.add('hidden');
+      }
+    });
+  }
+</script></main><nav class="fixed bottom-0 inset-x-0 z-40 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-1px_8px_rgba(0,0,0,0.04)]" data-active-classes="text-primary font-semibold"><div class="flex items-center justify-around h-16 px-space-xs"><a class="flex flex-col items-center justify-center gap-0.5 flex-1 h-full text-on-surface-variant hover:text-on-surface transition-colors" data-path="dashboard" href="#"><span class="material-symbols-outlined text-headline-md">space_dashboard</span><span class="font-label-sm text-[10px] leading-tight">Dashboard</span></a><a aria-current="page" class="flex flex-col items-center justify-center gap-0.5 flex-1 h-full transition-colors text-primary font-semibold" data-path="attendance-hub" href="#"><div class="relative flex items-center justify-center"><span class="material-symbols-outlined text-headline-md">drafts</span><span class="absolute -top-1 -right-2 w-2 h-2 rounded-full bg-secondary"></span></div><span class="font-label-sm text-[10px] leading-tight">Attendance</span></a><a class="flex flex-col items-center justify-center gap-0.5 flex-1 h-full text-on-surface-variant hover:text-on-surface transition-colors" data-path="students" href="#"><span class="material-symbols-outlined text-headline-md">group</span><span class="font-label-sm text-[10px] leading-tight">Students</span></a><a class="flex flex-col items-center justify-center gap-0.5 flex-1 h-full text-on-surface-variant hover:text-on-surface transition-colors" data-path="fees-and-payments" href="#"><span class="material-symbols-outlined text-headline-md">receipt_long</span><span class="font-label-sm text-[10px] leading-tight">Fees</span></a><button aria-label="More sections" class="flex flex-col items-center justify-center gap-0.5 flex-1 h-full text-on-surface-variant hover:text-on-surface active:text-primary transition-colors" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-md">drag_handle</span><span class="font-label-sm text-[10px] leading-tight">Drawer</span></button></div></nav><script>function toggleDrawer(){const d=document.getElementById('sms-drawer');const b=document.getElementById('sms-backdrop');const open=!d.classList.contains('-translate-x-full');if(open){d.classList.add('-translate-x-full');b.classList.add('pointer-events-none','opacity-0');b.classList.remove('pointer-events-auto','opacity-100');}else{d.classList.remove('-translate-x-full');b.classList.remove('pointer-events-none','opacity-0');b.classList.add('pointer-events-auto','opacity-100');}}</script></body></html>

@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><title>Lama Dev SMS</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: 'class', theme: { extend: { 'colors': { 'on-tertiary-container': '#4ddda2', 'on-error-container': '#93000a', 'on-surface': '#0b1c30', 'outline-variant': '#c7c4d7', 'primary': '#2a14b4', 'on-background': '#0b1c30', 'on-secondary-fixed': '#001e2f', 'error-container': '#ffdad6', 'primary-fixed': '#e3dfff', 'on-tertiary-fixed': '#002113', 'inverse-surface': '#213145', 'secondary-fixed': '#c9e6ff', 'surface-container': '#e5eeff', 'surface-variant': '#d3e4fe', 'error': '#ba1a1a', 'surface-tint': '#5148d7', 'surface-bright': '#f8f9ff', 'secondary-fixed-dim': '#89ceff', 'on-tertiary-fixed-variant': '#005236', 'on-error': '#ffffff', 'inverse-on-surface': '#eaf1ff', 'on-primary-fixed': '#100069', 'surface-container-high': '#dce9ff', 'surface-dim': '#cbdbf5', 'on-surface-variant': '#464554', 'on-primary-container': '#c1beff', 'on-secondary': '#ffffff', 'primary-fixed-dim': '#c3c0ff', 'surface-container-lowest': '#ffffff', 'on-primary': '#ffffff', 'tertiary-fixed-dim': '#4edea3', 'primary-container': '#4338ca', 'background': '#f8f9ff', 'tertiary-container': '#005e3f', 'surface': '#f8f9ff', 'surface-container-low': '#eff4ff', 'secondary-container': '#39b8fd', 'on-primary-fixed-variant': '#372abf', 'secondary': '#006591', 'inverse-primary': '#c3c0ff', 'surface-container-highest': '#d3e4fe', 'on-tertiary': '#ffffff', 'tertiary': '#00442d', 'on-secondary-fixed-variant': '#004c6e', 'on-secondary-container': '#004666', 'outline': '#777586', 'tertiary-fixed': '#6ffbbe' }, 'borderRadius': { 'DEFAULT': '0.25rem', 'lg': '0.5rem', 'xl': '0.75rem', 'full': '9999px' }, 'spacing': { 'space-xs': '0.25rem', 'gutter': '1.5rem', 'space-lg': '1.5rem', 'space-xl': '2rem', 'space-md': '1rem', 'space-sm': '0.5rem', 'gutter-sm': '1rem', 'margin-sm': '1rem', 'margin': '2rem' }, 'fontFamily': { 'body-md': ['Inter'], 'display-lg': ['Inter'], 'headline-lg': ['Inter'], 'body-sm': ['Inter'], 'display-lg-mobile': ['Inter'], 'body-lg': ['Inter'], 'label-md': ['Inter'], 'label-sm': ['Inter'], 'headline-md': ['Inter'], 'headline-sm': ['Inter'], 'code-sm': ['JetBrains Mono'] }, 'fontSize': { 'body-md': ['14px', { 'lineHeight': '20px', 'letterSpacing': '0em', 'fontWeight': '400' }], 'display-lg': ['32px', { 'lineHeight': '40px', 'letterSpacing': '-0.025em', 'fontWeight': '700' }], 'headline-lg': ['24px', { 'lineHeight': '32px', 'letterSpacing': '-0.02em', 'fontWeight': '600' }], 'body-sm': ['13px', { 'lineHeight': '18px', 'letterSpacing': '0em', 'fontWeight': '400' }], 'display-lg-mobile': ['26px', { 'lineHeight': '34px', 'letterSpacing': '-0.02em', 'fontWeight': '700' }], 'body-lg': ['16px', { 'lineHeight': '24px', 'letterSpacing': '-0.005em', 'fontWeight': '400' }], 'label-md': ['12px', { 'lineHeight': '16px', 'letterSpacing': '0.02em', 'fontWeight': '600' }], 'label-sm': ['11px', { 'lineHeight': '14px', 'letterSpacing': '0.04em', 'fontWeight': '600' }], 'headline-md': ['20px', { 'lineHeight': '28px', 'letterSpacing': '-0.015em', 'fontWeight': '600' }], 'headline-sm': ['16px', { 'lineHeight': '24px', 'letterSpacing': '-0.01em', 'fontWeight': '600' }], 'code-sm': ['12px', { 'lineHeight': '16px', 'letterSpacing': '0em', 'fontWeight': '500' }] } } } };</script><style>@layer base{html,body{width:100vw;min-height:100vh;margin:0;padding:0;background-color:#f8f9ff;color:#0b1c30;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}#sms-drawer{transition:transform 0.3s cubic-bezier(0.16,1,0.3,1);}#sms-backdrop{transition:opacity 0.3s cubic-bezier(0.16,1,0.3,1);}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased flex flex-col min-h-screen relative selection:bg-primary-container selection:text-white"><header class="fixed top-0 w-full z-40 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-space-md flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><button aria-label="Open Navigation Menu" class="w-11 h-11 flex items-center justify-center rounded-lg text-on-surface-variant hover:text-on-surface active:bg-surface-container transition-colors" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-md">menu</span></button><div class="flex items-center gap-space-xs truncate"><img alt="Lama Dev School Management Logo" class="h-8 w-auto object-contain shrink-0" src="https://lh3.googleusercontent.com/aida/AEtjO1VmmZxAGsqVPi2sJPdn_TJ0E9SlBE6dIrg1QeQIkZ-2yk3HHBrSwUw_1s_F5RjU7VGwvfr8UH8qKoB-EDafFIUBFyWgIr82KW8AwFKTI_uU1KavJqvzl152qB0tCGy2pA8ZzJGm7ES6l5uX1ihzD8QoSucNKbixpU1CUTVrP1uSM3bCQO4848mVyh5fpaZ3geSOigwcmPVNtOVaW1DP8uBNX5w3HiVNu8CkqJ1TIyaUr7Qd0llu6DYx_g"/><div class="flex flex-col min-w-0"><span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate leading-tight">Lama Dev SMS</span><span class="font-label-sm text-label-sm text-on-surface-variant truncate font-medium leading-none">Students</span></div></div></div><div class="flex items-center gap-space-xs shrink-0"><a aria-label="Notifications" class="w-11 h-11 relative flex items-center justify-center rounded-lg text-on-surface-variant hover:text-on-surface active:bg-surface-container transition-colors" data-path="announcements" href="#"><span class="material-symbols-outlined text-headline-md">notifications</span><span class="absolute top-2 right-2 min-w-[18px] h-[18px] px-1 rounded-full bg-error text-on-error font-label-sm text-[10px] leading-tight flex items-center justify-center font-bold">3</span></a><div class="w-11 h-11 flex items-center justify-center pl-1"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shadow-[0_1px_3px_rgba(0,0,0,0.1)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtMLIVv89ZHUvX76WJuwmALP47Xy5pDHMIdsoyapfnYKbTZ47jGzZSi3IonIzapIinBxmeexZFceU_9hTFEJ4cfD8R18SYBeqAx1gfEixx7Y3YK_1wpiAI08_3afR70T2Og_-hka9dLaO4AKLUx13DQOmbmrgSTygXcCpnWBeu0aMdZw9B7-LK1pgEmTmXBhrWiYwe-hlKSZfKwaOLWVoTBXGOF9OzvVWkWaMxTskkkF_M6vMUd6g"/></div></div></div></header><div class="fixed inset-0 z-50 bg-inverse-surface/40 backdrop-blur-sm pointer-events-none opacity-0" id="sms-backdrop" onclick="toggleDrawer()"></div><aside class="fixed top-0 left-0 bottom-0 z-50 w-[290px] max-w-[85vw] bg-surface-container-lowest shadow-[0_20px_25px_-5px_rgba(15,23,42,0.1)] -translate-x-full flex flex-col pt-safe pb-safe" id="sms-drawer"><div class="h-16 px-space-md flex items-center justify-between border-b border-surface-container"><div class="flex items-center gap-space-sm"><img alt="Lama Dev School Management Logo" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1VmmZxAGsqVPi2sJPdn_TJ0E9SlBE6dIrg1QeQIkZ-2yk3HHBrSwUw_1s_F5RjU7VGwvfr8UH8qKoB-EDafFIUBFyWgIr82KW8AwFKTI_uU1KavJqvzl152qB0tCGy2pA8ZzJGm7ES6l5uX1ihzD8QoSucNKbixpU1CUTVrP1uSM3bCQO4848mVyh5fpaZ3geSOigwcmPVNtOVaW1DP8uBNX5w3HiVNu8CkqJ1TIyaUr7Qd0llu6DYx_g"/><span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Lama Dev SMS</span></div><button aria-label="Close Drawer" class="w-11 h-11 flex items-center justify-center rounded-lg text-on-surface-variant hover:text-on-surface active:bg-surface-container" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-md">close</span></button></div><div class="flex-1 overflow-y-auto px-space-md py-space-sm space-y-space-md"><div class="space-y-1"><p class="px-space-sm font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Main</p><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface hover:bg-surface-container transition-colors" data-path="dashboard" href="#" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-sm text-primary-container">dashboard</span><span>Dashboard</span></a></div><div class="space-y-1"><p class="px-space-sm font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Academic Management</p><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface hover:bg-surface-container transition-colors" data-path="students" href="#" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-sm text-on-surface-variant">school</span><span>Students</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface hover:bg-surface-container transition-colors" data-path="teachers" href="#" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-sm text-on-surface-variant">badge</span><span>Teachers</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface hover:bg-surface-container transition-colors" data-path="classes" href="#" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-sm text-on-surface-variant">meeting_room</span><span>Classes</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface hover:bg-surface-container transition-colors" data-path="subjects" href="#" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-sm text-on-surface-variant">auto_stories</span><span>Subjects</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface hover:bg-surface-container transition-colors" data-path="exams-and-results" href="#" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-sm text-on-surface-variant">fact_check</span><span>Exams &amp; Results</span></a><a class="flex items-center justify-between px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface hover:bg-surface-container transition-colors" data-path="attendance-hub" href="#" onclick="toggleDrawer()"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-headline-sm text-on-surface-variant">person_check</span><span>Attendance</span></div><span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-[10px] font-bold tracking-wide uppercase">Face AI</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface hover:bg-surface-container transition-colors" data-path="timetable" href="#" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-sm text-on-surface-variant">calendar_month</span><span>Timetable</span></a></div><div class="space-y-1"><p class="px-space-sm font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Administration</p><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface hover:bg-surface-container transition-colors" data-path="fees-and-payments" href="#" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-sm text-on-surface-variant">account_balance_wallet</span><span>Fees &amp; Payments</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface hover:bg-surface-container transition-colors" data-path="announcements" href="#" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-sm text-on-surface-variant">campaign</span><span>Announcements</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface hover:bg-surface-container transition-colors" data-path="reports" href="#" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-sm text-on-surface-variant">analytics</span><span>Reports</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface hover:bg-surface-container transition-colors" data-path="user-management" href="#" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-sm text-on-surface-variant">manage_accounts</span><span>User Management</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface hover:bg-surface-container transition-colors" data-path="settings" href="#" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-sm text-on-surface-variant">settings</span><span>Settings</span></a></div></div><div class="p-space-md border-t border-surface-container flex items-center gap-space-sm"><img alt="Profile" class="w-9 h-9 rounded-full object-cover shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtMLIVv89ZHUvX76WJuwmALP47Xy5pDHMIdsoyapfnYKbTZ47jGzZSi3IonIzapIinBxmeexZFceU_9hTFEJ4cfD8R18SYBeqAx1gfEixx7Y3YK_1wpiAI08_3afR70T2Og_-hka9dLaO4AKLUx13DQOmbmrgSTygXcCpnWBeu0aMdZw9B7-LK1pgEmTmXBhrWiYwe-hlKSZfKwaOLWVoTBXGOF9OzvVWkWaMxTskkkF_M6vMUd6g"/><div class="flex flex-col min-w-0"><span class="font-label-md text-label-md text-on-surface font-semibold truncate">Admin Console</span><span class="font-label-sm text-label-sm text-on-surface-variant truncate">superadmin@lamadev.edu</span></div></div></aside><main class="flex-1 flex flex-col relative w-full pt-16 pb-20 bg-surface min-h-[calc(100vh-4rem)]"><div class="flex flex-col w-full pb-8">
+<!-- Top Directory Header Bar -->
+<section class="px-space-md pt-space-md pb-space-sm">
+<div class="flex items-center justify-between gap-space-sm mb-space-xs">
+<div class="min-w-0">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight font-bold truncate">Students Directory</h1>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+            1,248 Enrolled
+          </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Academic Year 2024-25</span>
+</div>
+</div>
+<button class="shrink-0 flex items-center justify-center gap-1.5 bg-primary-container text-on-primary hover:bg-primary font-headline-sm text-body-sm font-semibold px-3.5 py-2.5 rounded-xl shadow-sm active:scale-95 transition-all" onclick="openStudentDrawer('create')">
+<span class="material-symbols-outlined text-body-lg">person_add</span>
+<span>Add Student</span>
+</button>
+</div>
+</section>
+<!-- Search & Filter Area -->
+<section class="px-space-md space-y-space-sm mb-space-sm">
+<!-- Live Search Input -->
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-body-lg">search</span>
+<input class="w-full h-11 pl-10 pr-10 rounded-xl bg-surface-container-lowest text-on-surface placeholder:text-outline font-body-md text-body-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-container" id="student-search-input" oninput="handleSearch(this.value)" placeholder="Search by student name, roll number, admission #..." type="search"/>
+<button aria-label="Clear search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface" id="search-clear-btn" onclick="clearSearch()">
+<span class="material-symbols-outlined text-body-lg">cancel</span>
+</button>
+</div>
+<!-- Quick Filter Scrollable Chips -->
+<div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar text-nowrap">
+<button class="filter-chip px-3 py-1.5 rounded-full bg-primary-container text-on-primary font-label-md text-label-md font-semibold transition-all shadow-sm" onclick="setFilterChip(this, 'all')">
+        All Classes
+      </button>
+<button class="filter-chip px-3 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant font-label-md text-label-md font-medium hover:bg-surface-container shadow-sm transition-all" onclick="setFilterChip(this, 'grade10')">
+        Grade 10
+      </button>
+<button class="filter-chip px-3 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant font-label-md text-label-md font-medium hover:bg-surface-container shadow-sm transition-all" onclick="setFilterChip(this, 'grade11')">
+        Grade 11
+      </button>
+<button class="filter-chip px-3 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant font-label-md text-label-md font-medium hover:bg-surface-container shadow-sm transition-all" onclick="setFilterChip(this, 'grade12')">
+        Grade 12
+      </button>
+<button class="filter-chip px-3 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant font-label-md text-label-md font-medium hover:bg-surface-container shadow-sm transition-all" onclick="setFilterChip(this, 'active')">
+        Active
+      </button>
+<button class="filter-chip px-3 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant font-label-md text-label-md font-medium hover:bg-surface-container shadow-sm transition-all" onclick="setFilterChip(this, 'probation')">
+        Probation
+      </button>
+<button class="filter-chip px-3 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant font-label-md text-label-md font-medium hover:bg-surface-container shadow-sm transition-all" onclick="setFilterChip(this, 'suspended')">
+        Suspended
+      </button>
+</div>
+<!-- Sort & Batch Quick Bar -->
+<div class="flex items-center justify-between gap-space-sm pt-1">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-body-md">swap_vert</span>
+<label class="sr-only" for="sort-select">Sort student list</label>
+<select class="bg-surface-container-lowest text-on-surface font-label-md text-label-md rounded-lg py-1 px-2.5 shadow-sm focus:outline-none" id="sort-select">
+<option value="roll-asc">Sort: Roll Number (Ascending)</option>
+<option value="roll-desc">Sort: Roll Number (Descending)</option>
+<option value="name-asc">Sort: Student Name (A-Z)</option>
+<option value="attendance-desc">Sort: Attendance Rate (Highest)</option>
+</select>
+</div>
+<button class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface font-label-md text-label-md font-medium transition-colors" onclick="toggleQuickExportToast()">
+<span class="material-symbols-outlined text-body-sm">file_download</span>
+<span>Export CSV</span>
+</button>
+</div>
+</section>
+<!-- Interactive Quick Stats Row (Bento Micro Cards) -->
+<section class="px-space-md grid grid-cols-3 gap-2 mb-space-md">
+<div class="bg-surface-container-lowest p-3 rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-on-surface-variant mb-1">
+<span class="font-label-sm text-[11px] font-semibold uppercase">Daily Avg</span>
+<span class="material-symbols-outlined text-body-md text-secondary">check_circle</span>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="font-headline-md text-headline-md font-bold text-on-surface">94.8%</span>
+</div>
+<span class="font-label-sm text-[10px] text-tertiary-container font-medium mt-0.5">↑ 1.2% this week</span>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-on-surface-variant mb-1">
+<span class="font-label-sm text-[11px] font-semibold uppercase">Face AI Sync</span>
+<span class="material-symbols-outlined text-body-md text-primary-container">camera_front</span>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="font-headline-md text-headline-md font-bold text-on-surface">1,210</span>
+</div>
+<span class="font-label-sm text-[10px] text-on-surface-variant font-medium mt-0.5">38 require photo</span>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-on-surface-variant mb-1">
+<span class="font-label-sm text-[11px] font-semibold uppercase">At Risk</span>
+<span class="material-symbols-outlined text-body-md text-error">warning</span>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="font-headline-md text-headline-md font-bold text-error">14</span>
+</div>
+<span class="font-label-sm text-[10px] text-error font-medium mt-0.5">Attendance &lt; 85%</span>
+</div>
+</section>
+<!-- Student Card List -->
+<section class="px-space-md space-y-3 mb-space-lg" id="student-list-container">
+<!-- Card 1: Aria Montgomery -->
+<article class="student-card bg-surface-container-lowest rounded-2xl p-4 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden" data-admission="ADM-8821" data-name="Aria Montgomery" data-roll="UNIV-2024-0912">
+<div class="flex items-start justify-between gap-2 mb-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="relative shrink-0">
+<img class="w-12 h-12 rounded-xl object-cover shadow-sm bg-surface-container" data-alt="Modern crisp digital high school student portrait of Aria Montgomery, cheerful female student wearing navy blue school blazer and collared shirt in bright sunlit studio with soft bokeh background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGqkU3PUogOaS39J_kyMIojBrLLHK-npvxPx8Xm_HleiiLhQX11EDAfvdK2lS8VPUuDEI_DTg80WpXK3XsbMByYhh9eSrHFR4SxrG0P0yC-PSIcdNyVIVenrEu55-sKDEZXRM4Se-ksXGn2AdJYqpGdbN8K4k8Cl0pdem_C0iarGKZS11pUAIsqjQDzGRH-MlFUgNMITysqWlFqngWrJwtr-6NvqaOiIWJfln9_663qQ0JimEpeDs"/>
+<span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-tertiary-fixed-dim rounded-full flex items-center justify-center ring-2 ring-surface-container-lowest" title="Face Registered">
+<span class="w-1.5 h-1.5 bg-tertiary-container rounded-full"></span>
+</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface truncate">Aria Montgomery</h2>
+<span class="material-symbols-outlined text-secondary text-sm" title="Verified Identity">verified</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Grade 10 • Section B</p>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-semibold shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
+          Active
+        </span>
+</div>
+<!-- IDs & Key Data Pill Grid -->
+<div class="grid grid-cols-2 gap-2 p-2.5 rounded-xl bg-surface-container-low mb-3">
+<div>
+<span class="block font-label-sm text-[10px] text-on-surface-variant uppercase font-semibold">Roll ID</span>
+<span class="font-code-sm text-code-sm font-bold text-on-surface tracking-wide">UNIV-2024-0912</span>
+</div>
+<div>
+<span class="block font-label-sm text-[10px] text-on-surface-variant uppercase font-semibold">Admission #</span>
+<span class="font-code-sm text-code-sm font-bold text-on-surface tracking-wide">ADM-8821</span>
+</div>
+<div>
+<span class="block font-label-sm text-[10px] text-on-surface-variant uppercase font-semibold">Parent / Guardian</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate block">David M.</span>
+</div>
+<div>
+<span class="block font-label-sm text-[10px] text-on-surface-variant uppercase font-semibold">Contact</span>
+<a class="font-body-sm text-body-sm text-primary-container font-medium flex items-center gap-1" href="tel:+15550192">
+<span class="material-symbols-outlined text-[13px]">call</span>
+            +1 555-0192
+          </a>
+</div>
+</div>
+<!-- Attendance Micro Progress & Actions Bar -->
+<div class="flex items-center justify-between pt-1 gap-2">
+<div class="flex items-center gap-2">
+<!-- Circular Progress SVG -->
+<div class="relative w-8 h-8 flex items-center justify-center shrink-0">
+<svg class="w-8 h-8 -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
+<path class="text-tertiary-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="96, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<span class="absolute font-label-sm text-[9px] font-bold text-on-surface">96%</span>
+</div>
+<div>
+<span class="block font-label-sm text-[11px] font-semibold text-on-surface">Attendance Rate</span>
+<span class="block font-label-sm text-[10px] text-on-surface-variant">172 / 179 Days</span>
+</div>
+</div>
+<div class="flex items-center gap-1 shrink-0">
+<button aria-label="View dossier of Aria Montgomery" class="px-2.5 py-1.5 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high font-label-md text-label-md font-semibold transition-colors flex items-center gap-1" onclick="viewStudentDossier('Aria Montgomery', 'UNIV-2024-0912', 'ADM-8821', 'Grade 10-B', 'David Montgomery', '+1 555-0192', '96%')">
+<span class="material-symbols-outlined text-body-sm">visibility</span>
+<span>View</span>
+</button>
+<button aria-label="Edit Aria Montgomery" class="w-8 h-8 flex items-center justify-center rounded-lg bg-surface-container-low text-on-surface-variant hover:text-primary-container transition-colors" onclick="openStudentDrawer('edit', 'Aria Montgomery')">
+<span class="material-symbols-outlined text-body-md">edit</span>
+</button>
+<button aria-label="Delete Aria Montgomery" class="w-8 h-8 flex items-center justify-center rounded-lg bg-error-container/40 text-error hover:bg-error-container transition-colors" onclick="promptDeleteStudent('Aria Montgomery', 'ADM-8821')">
+<span class="material-symbols-outlined text-body-md">delete</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 2: Ethan Rodriguez -->
+<article class="student-card bg-surface-container-lowest rounded-2xl p-4 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden" data-admission="ADM-8790" data-name="Ethan Rodriguez" data-roll="UNIV-2024-0842">
+<div class="flex items-start justify-between gap-2 mb-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="relative shrink-0">
+<img class="w-12 h-12 rounded-xl object-cover shadow-sm bg-surface-container" data-alt="Engaging school profile portrait of Ethan Rodriguez, high school boy smiling warmly with neat modern haircut in school library environment surrounded by books and soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdVBVfJ8mOH7e5p4o_sXW2Fgl2UGaYC8sgN68ElQhXCwwSLXOMOT0X3qdY1lltKDdjhCQVK3QOk2VCWO9NIoCDHElASjLwmY21ki5OEv62jRDbTFgxHD8pPFCELHyDoy6Su-igr5kY6Jz5iZjtFQLW7XU0UPh4hmFwBl-NdHJUzrAYr5GpNnVoiode7Yv5-yTqa9bVaCzMUTFnhf17Zas_kgxg3HAupVgRt_SOwMewoqEk0ZNFeHo"/>
+<span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-tertiary-fixed-dim rounded-full flex items-center justify-center ring-2 ring-surface-container-lowest">
+<span class="w-1.5 h-1.5 bg-tertiary-container rounded-full"></span>
+</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface truncate">Ethan Rodriguez</h2>
+<span class="material-symbols-outlined text-secondary text-sm">verified</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Grade 10 • Section A</p>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-semibold shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
+          Active
+        </span>
+</div>
+<div class="grid grid-cols-2 gap-2 p-2.5 rounded-xl bg-surface-container-low mb-3">
+<div>
+<span class="block font-label-sm text-[10px] text-on-surface-variant uppercase font-semibold">Roll ID</span>
+<span class="font-code-sm text-code-sm font-bold text-on-surface tracking-wide">UNIV-2024-0842</span>
+</div>
+<div>
+<span class="block font-label-sm text-[10px] text-on-surface-variant uppercase font-semibold">Admission #</span>
+<span class="font-code-sm text-code-sm font-bold text-on-surface tracking-wide">ADM-8790</span>
+</div>
+<div>
+<span class="block font-label-sm text-[10px] text-on-surface-variant uppercase font-semibold">Parent / Guardian</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate block">Carmen R.</span>
+</div>
+<div>
+<span class="block font-label-sm text-[10px] text-on-surface-variant uppercase font-semibold">Contact</span>
+<a class="font-body-sm text-body-sm text-primary-container font-medium flex items-center gap-1" href="tel:+15550143">
+<span class="material-symbols-outlined text-[13px]">call</span>
+            +1 555-0143
+          </a>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1 gap-2">
+<div class="flex items-center gap-2">
+<div class="relative w-8 h-8 flex items-center justify-center shrink-0">
+<svg class="w-8 h-8 -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
+<path class="text-tertiary-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="98, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<span class="absolute font-label-sm text-[9px] font-bold text-on-surface">98%</span>
+</div>
+<div>
+<span class="block font-label-sm text-[11px] font-semibold text-on-surface">Attendance Rate</span>
+<span class="block font-label-sm text-[10px] text-on-surface-variant">175 / 179 Days</span>
+</div>
+</div>
+<div class="flex items-center gap-1 shrink-0">
+<button aria-label="View dossier of Ethan Rodriguez" class="px-2.5 py-1.5 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high font-label-md text-label-md font-semibold transition-colors flex items-center gap-1" onclick="viewStudentDossier('Ethan Rodriguez', 'UNIV-2024-0842', 'ADM-8790', 'Grade 10-A', 'Carmen Rodriguez', '+1 555-0143', '98%')">
+<span class="material-symbols-outlined text-body-sm">visibility</span>
+<span>View</span>
+</button>
+<button aria-label="Edit Ethan Rodriguez" class="w-8 h-8 flex items-center justify-center rounded-lg bg-surface-container-low text-on-surface-variant hover:text-primary-container transition-colors" onclick="openStudentDrawer('edit', 'Ethan Rodriguez')">
+<span class="material-symbols-outlined text-body-md">edit</span>
+</button>
+<button aria-label="Delete Ethan Rodriguez" class="w-8 h-8 flex items-center justify-center rounded-lg bg-error-container/40 text-error hover:bg-error-container transition-colors" onclick="promptDeleteStudent('Ethan Rodriguez', 'ADM-8790')">
+<span class="material-symbols-outlined text-body-md">delete</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 3: Sophia Chen -->
+<article class="student-card bg-surface-container-lowest rounded-2xl p-4 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden" data-admission="ADM-8742" data-name="Sophia Chen" data-roll="UNIV-2024-0819">
+<div class="flex items-start justify-between gap-2 mb-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="relative shrink-0">
+<img class="w-12 h-12 rounded-xl object-cover shadow-sm bg-surface-container" data-alt="Close up high school student portrait of Sophia Chen, Asian girl with glasses and friendly expressive smile wearing yellow sweater in modern clean architectural science center" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvrZG3lZx5JIGkdbANExpd1E1wnRl9qsXH6YiKZn7iV0M_owJE5SXQWlR7SzrtQMsA46WLl2GsyeyUdKUGn3CB4mPJSMEA6jk--WSqPnzq5Atj4JGwXO2YjDL6LMBUuAL66erue6GAIKCHATrffAOB-H3StX2gHrKxkh9aNsCb-_iXP-i9YiOi9qdQbgC0cUojBVMQFOdaqCDblps59q-Q44qgegG90s0ZEDfGIErg5vGBdMQBlu4"/>
+<span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-tertiary-fixed-dim rounded-full flex items-center justify-center ring-2 ring-surface-container-lowest">
+<span class="w-1.5 h-1.5 bg-tertiary-container rounded-full"></span>
+</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface truncate">Sophia Chen</h2>
+<span class="material-symbols-outlined text-secondary text-sm">verified</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Grade 10 • Section A</p>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-semibold shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
+          Active
+        </span>
+</div>
+<div class="grid grid-cols-2 gap-2 p-2.5 rounded-xl bg-surface-container-low mb-3">
+<div>
+<span class="block font-label-sm text-[10px] text-on-surface-variant uppercase font-semibold">Roll ID</span>
+<span class="font-code-sm text-code-sm font-bold text-on-surface tracking-wide">UNIV-2024-0819</span>
+</div>
+<div>
+<span class="block font-label-sm text-[10px] text-on-surface-variant uppercase font-semibold">Admission #</span>
+<span class="font-code-sm text-code-sm font-bold text-on-surface tracking-wide">ADM-8742</span>
+</div>
+<div>
+<span class="block font-label-sm text-[10px] text-on-surface-variant uppercase font-semibold">Parent / Guardian</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate block">Wei Chen</span>
+</div>
+<div>
+<span class="block font-label-sm text-[10px] text-on-surface-variant uppercase font-semibold">Contact</span>
+<a class="font-body-sm text-body-sm text-primary-container font-medium flex items-center gap-1" href="tel:+15550177">
+<span class="material-symbols-outlined text-[13px]">call</span>
+            +1 555-0177
+          </a>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1 gap-2">
+<div class="flex items-center gap-2">
+<div class="relative w-8 h-8 flex items-center justify-center shrink-0">
+<svg class="w-8 h-8 -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
+<path class="text-tertiary-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="99, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<span class="absolute font-label-sm text-[9px] font-bold text-on-surface">99%</span>
+</div>
+<div>
+<span class="block font-label-sm text-[11px] font-semibold text-on-surface">Attendance Rate</span>
+<span class="block font-label-sm text-[10px] text-on-surface-variant">178 / 179 Days</span>
+</div>
+</div>
+<div class="flex items-center gap-1 shrink-0">
+<button aria-label="View dossier of Sophia Chen" class="px-2.5 py-1.5 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high font-label-md text-label-md font-semibold transition-colors flex items-center gap-1" onclick="viewStudentDossier('Sophia Chen', 'UNIV-2024-0819', 'ADM-8742', 'Grade 10-A', 'Wei Chen', '+1 555-0177', '99%')">
+<span class="material-symbols-outlined text-body-sm">visibility</span>
+<span>View</span>
+</button>
+<button aria-label="Edit Sophia Chen" class="w-8 h-8 flex items-center justify-center rounded-lg bg-surface-container-low text-on-surface-variant hover:text-primary-container transition-colors" onclick="openStudentDrawer('edit', 'Sophia Chen')">
+<span class="material-symbols-outlined text-body-md">edit</span>
+</button>
+<button aria-label="Delete Sophia Chen" class="w-8 h-8 flex items-center justify-center rounded-lg bg-error-container/40 text-error hover:bg-error-container transition-colors" onclick="promptDeleteStudent('Sophia Chen', 'ADM-8742')">
+<span class="material-symbols-outlined text-body-md">delete</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 4: Liam O'Connor (Probation) -->
+<article class="student-card bg-surface-container-lowest rounded-2xl p-4 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden" data-admission="ADM-8630" data-name="Liam O'Connor" data-roll="UNIV-2024-0799">
+<div class="flex items-start justify-between gap-2 mb-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="relative shrink-0">
+<img class="w-12 h-12 rounded-xl object-cover shadow-sm bg-surface-container" data-alt="Digital high school portrait of Liam O'Connor, teenage male student with casual green collegiate jacket standing in front of outdoor school athletic courtyard under natural overcast light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDb9BByEwpLJwOXPoDErXHX3uGVdx2dEnRJm5ySikNpurIHv3xht1c9cY1LO9VQhErnG-9iRyqH-dUSvIN6YHcCqHlGZ0OKvV7nBfDGu_tMv5AGx29QvBYb2stAQLnjgUkIhoHti2VLK682XNzG-epSeBnuWYALgznepUMcTKM-4xPvPhiAJNbhGtTvxA4iAut4HSbKYHWbgZ5IZWPljZ0NB0ZpIBMLtw6WZHxKkPxc4T31I2U3Bgo"/>
+<span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-secondary-container rounded-full flex items-center justify-center ring-2 ring-surface-container-lowest">
+<span class="w-1.5 h-1.5 bg-secondary rounded-full"></span>
+</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface truncate">Liam O'Connor</h2>
+<span class="material-symbols-outlined text-on-surface-variant text-sm" title="Manual Verification">schedule</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Grade 11 • Section C</p>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+          Probation
+        </span>
+</div>
+<div class="grid grid-cols-2 gap-2 p-2.5 rounded-xl bg-surface-container-low mb-3">
+<div>
+<span class="block font-label-sm text-[10px] text-on-surface-variant uppercase font-semibold">Roll ID</span>
+<span class="font-code-sm text-code-sm font-bold text-on-surface tracking-wide">UNIV-2024-0799</span>
+</div>
+<div>
+<span class="block font-label-sm text-[10px] text-on-surface-variant uppercase font-semibold">Admission #</span>
+<span class="font-code-sm text-code-sm font-bold text-on-surface tracking-wide">ADM-8630</span>
+</div>
+<div>
+<span class="block font-label-sm text-[10px] text-on-surface-variant uppercase font-semibold">Parent / Guardian</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate block">Sean O.</span>
+</div>
+<div>
+<span class="block font-label-sm text-[10px] text-on-surface-variant uppercase font-semibold">Contact</span>
+<a class="font-body-sm text-body-sm text-primary-container font-medium flex items-center gap-1" href="tel:+15550188">
+<span class="material-symbols-outlined text-[13px]">call</span>
+            +1 555-0188
+          </a>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1 gap-2">
+<div class="flex items-center gap-2">
+<!-- Yellow/Alert progress SVG -->
+<div class="relative w-8 h-8 flex items-center justify-center shrink-0">
+<svg class="w-8 h-8 -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
+<path class="text-secondary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="84, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<span class="absolute font-label-sm text-[9px] font-bold text-error">84%</span>
+</div>
+<div>
+<span class="block font-label-sm text-[11px] font-semibold text-error">Low Attendance</span>
+<span class="block font-label-sm text-[10px] text-on-surface-variant">150 / 179 Days</span>
+</div>
+</div>
+<div class="flex items-center gap-1 shrink-0">
+<button aria-label="View dossier of Liam O'Connor" class="px-2.5 py-1.5 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high font-label-md text-label-md font-semibold transition-colors flex items-center gap-1" onclick="viewStudentDossier('Liam O\'Connor', 'UNIV-2024-0799', 'ADM-8630', 'Grade 11-C', 'Sean O\'Connor', '+1 555-0188', '84%')">
+<span class="material-symbols-outlined text-body-sm">visibility</span>
+<span>View</span>
+</button>
+<button aria-label="Edit Liam O'Connor" class="w-8 h-8 flex items-center justify-center rounded-lg bg-surface-container-low text-on-surface-variant hover:text-primary-container transition-colors" onclick="openStudentDrawer('edit', 'Liam O\'Connor')">
+<span class="material-symbols-outlined text-body-md">edit</span>
+</button>
+<button aria-label="Delete Liam O'Connor" class="w-8 h-8 flex items-center justify-center rounded-lg bg-error-container/40 text-error hover:bg-error-container transition-colors" onclick="promptDeleteStudent('Liam O\'Connor', 'ADM-8630')">
+<span class="material-symbols-outlined text-body-md">delete</span>
+</button>
+</div>
+</div>
+</article>
+</section>
+<!-- Empty Search Feedback State (Hidden by default) -->
+<div class="hidden px-space-md py-10 flex flex-col items-center text-center" id="no-results-state">
+<div class="w-16 h-16 rounded-2xl bg-surface-container flex items-center justify-center text-primary-container mb-3 shadow-sm">
+<span class="material-symbols-outlined text-3xl">person_search</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-1">No matching students</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-xs mb-4">We couldn't find any student matching your query. Check roll number or spelling.</p>
+<button class="px-4 py-2 rounded-xl bg-surface-container text-on-surface font-label-md text-label-md font-semibold" onclick="clearSearch()">
+      Reset Filters
+    </button>
+</div>
+<!-- Pagination & Count Footer -->
+<section class="px-space-md pt-2 pb-6">
+<div class="bg-surface-container-lowest rounded-2xl p-4 shadow-sm flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">
+          Showing <span class="font-bold text-on-surface">1-10</span> of <span class="font-bold text-on-surface">1,248</span> students
+        </span>
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<label class="font-label-sm text-[11px] font-medium" for="page-size-select">Rows:</label>
+<select class="bg-surface-container-low text-on-surface font-label-sm text-label-sm rounded-lg py-1 px-2 focus:outline-none" id="page-size-select">
+<option value="10">10</option>
+<option value="25">25</option>
+<option value="50">50</option>
+</select>
+</div>
+</div>
+<!-- Navigation buttons -->
+<div class="flex items-center justify-between gap-2 pt-1 border-t-0">
+<button aria-label="Previous page" class="flex items-center gap-1 px-3 py-2 rounded-xl bg-surface-container-low text-outline opacity-50 cursor-not-allowed font-label-md text-label-md font-semibold" disabled="">
+<span class="material-symbols-outlined text-body-sm">arrow_back</span>
+<span>Previous</span>
+</button>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 rounded-lg bg-primary-container text-on-primary font-label-sm text-label-sm font-bold shadow-sm">1</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm font-medium">2</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm font-medium">3</button>
+<span class="text-on-surface-variant px-1 font-label-sm">...</span>
+<button class="w-8 h-8 rounded-lg bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm font-medium">125</button>
+</div>
+<button aria-label="Next page" class="flex items-center gap-1 px-3 py-2 rounded-xl bg-surface-container text-on-surface hover:bg-surface-container-high font-label-md text-label-md font-semibold transition-colors">
+<span>Next</span>
+<span class="material-symbols-outlined text-body-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+<!-- ============================================== -->
+<!-- MODAL / SLIDING DRAWER: Add/Edit Student Record -->
+<!-- ============================================== -->
+<div class="fixed inset-0 z-50 pointer-events-none opacity-0 transition-opacity duration-300 flex items-end justify-center" id="student-modal">
+<!-- Backdrop Scrim -->
+<div class="absolute inset-0 bg-inverse-surface/40 backdrop-blur-sm transition-opacity" id="student-modal-backdrop" onclick="closeStudentDrawer()"></div>
+<!-- Sliding Modal Body -->
+<div class="relative w-full max-h-[813px] bg-surface-container-lowest rounded-t-3xl shadow-2xl flex flex-col translate-y-full transition-transform duration-300 ease-out z-10 overflow-hidden" id="student-modal-panel">
+<!-- Top Drag Bar & Header -->
+<div class="px-space-md pt-3 pb-space-sm bg-surface-container-lowest border-b-0 shrink-0">
+<div class="w-12 h-1.5 rounded-full bg-outline-variant mx-auto mb-3"></div>
+<div class="flex items-center justify-between gap-2">
+<div class="min-w-0">
+<h2 class="font-headline-md text-headline-md text-on-surface font-bold truncate" id="modal-title">Add New Student</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Lama Dev Registry • 2024 Entry</p>
+</div>
+<button aria-label="Close dialog" class="w-9 h-9 flex items-center justify-center rounded-xl bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" onclick="closeStudentDrawer()">
+<span class="material-symbols-outlined text-body-lg">close</span>
+</button>
+</div>
+</div>
+<!-- Scrollable Form Body -->
+<div class="flex-1 overflow-y-auto px-space-md py-space-sm space-y-4">
+<!-- Notice Pill: Unique Constraints -->
+<div class="flex items-start gap-2.5 p-3 rounded-xl bg-surface-container text-on-surface shadow-sm">
+<span class="material-symbols-outlined text-primary-container text-body-lg shrink-0 mt-0.5">verified_user</span>
+<p class="font-body-sm text-[12px] leading-relaxed text-on-surface-variant">
+<span class="font-semibold text-on-surface">Registry Rule:</span> Unique constraints strictly enforced for <span class="font-semibold text-on-surface">Student ID</span>, <span class="font-semibold text-on-surface">University Roll Number</span>, and <span class="font-semibold text-on-surface">Admission Number</span>.
+          </p>
+</div>
+<!-- Student Photo Upload & Face AI registration trigger -->
+<div class="flex items-center gap-3 p-3 rounded-2xl bg-surface-container-low">
+<div class="relative w-14 h-14 rounded-xl bg-surface-container flex items-center justify-center shrink-0 overflow-hidden shadow-inner">
+<img class="w-full h-full object-cover" data-alt="Default student silhouette biometric enrollment photo placeholder for school admissions portal" id="form-avatar-preview" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgiQJSu_H7UGTN-Ox12I4VKx8ER82eqsftbTCBX_TkYqzY4mpwLKEdVtEVoL7yc1-MEcd1Y1ImpqDCh67ZMWHXOBEQClESXZyMZL9RX1p5lT_Tkw2oHtTWqauK2E64B8_B5bYgSh9tWqviqgLpyhMCDl3TRQ1B6ZEw9GR_VCEEmg_lgcuX_X49aPEzMa5sM39bfIwqxe2S1KZzuexl55katLubmVSvheC_d__G52U7_C7ahQRJ5nw"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-headline-sm text-label-md font-semibold text-on-surface truncate">Student Biometric Photo</p>
+<p class="font-label-sm text-[11px] text-on-surface-variant mb-1">Required for Face AI gate attendance</p>
+<div class="flex items-center gap-2">
+<button class="px-2.5 py-1 rounded-lg bg-surface-container text-on-surface font-label-sm text-[11px] font-semibold hover:bg-surface-container-high transition-colors" type="button">
+                Upload JPG/PNG
+              </button>
+<button class="px-2.5 py-1 rounded-lg bg-secondary-fixed text-on-secondary-fixed font-label-sm text-[11px] font-bold flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-xs">photo_camera</span>
+<span>Camera AI</span>
+</button>
+</div>
+</div>
+</div>
+<form class="space-y-3.5" id="student-form" onsubmit="handleSaveStudent(event)">
+<!-- Full Name -->
+<div>
+<label class="block font-label-sm text-label-sm font-semibold text-on-surface mb-1" for="field-full-name">Full Legal Name *</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-body-md">person</span>
+<input class="w-full h-10 pl-9 pr-3 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-sm focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary-container" id="field-full-name" name="fullName" placeholder="e.g. Aria Montgomery" required="" type="text" value="Aria Montgomery"/>
+</div>
+</div>
+<!-- Roll & Admission numbers in 2 columns -->
+<div class="grid grid-cols-2 gap-2.5">
+<div>
+<label class="block font-label-sm text-label-sm font-semibold text-on-surface mb-1" for="field-roll">Univ Roll Number *</label>
+<input class="w-full h-10 px-3 rounded-xl bg-surface-container-low text-on-surface font-code-sm text-code-sm focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary-container" id="field-roll" name="rollNumber" placeholder="UNIV-XXXX-XXXX" required="" type="text" value="UNIV-2024-0912"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm font-semibold text-on-surface mb-1" for="field-admission">Admission Number *</label>
+<input class="w-full h-10 px-3 rounded-xl bg-surface-container-low text-on-surface font-code-sm text-code-sm focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary-container" id="field-admission" name="admissionNumber" placeholder="ADM-XXXX" required="" type="text" value="ADM-8821"/>
+</div>
+</div>
+<!-- DOB & Gender -->
+<div class="grid grid-cols-2 gap-2.5">
+<div>
+<label class="block font-label-sm text-label-sm font-semibold text-on-surface mb-1" for="field-dob">Date of Birth *</label>
+<input class="w-full h-10 px-3 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-sm focus:outline-none focus:bg-surface-container-lowest" id="field-dob" name="dob" required="" type="date" value="2008-05-14"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm font-semibold text-on-surface mb-1" for="field-gender">Gender *</label>
+<select class="w-full h-10 px-3 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-sm focus:outline-none focus:bg-surface-container-lowest" id="field-gender" name="gender" required="">
+<option selected="" value="Female">Female</option>
+<option value="Male">Male</option>
+<option value="Non-Binary">Non-Binary</option>
+<option value="Prefer not to say">Other</option>
+</select>
+</div>
+</div>
+<!-- Contact Email & Phone -->
+<div class="grid grid-cols-2 gap-2.5">
+<div>
+<label class="block font-label-sm text-label-sm font-semibold text-on-surface mb-1" for="field-email">Student Email</label>
+<input class="w-full h-10 px-3 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-sm focus:outline-none focus:bg-surface-container-lowest" id="field-email" name="email" placeholder="student@lamadev.edu" type="email" value="aria.mont@lamadev.edu"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm font-semibold text-on-surface mb-1" for="field-phone">Phone</label>
+<input class="w-full h-10 px-3 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-sm focus:outline-none focus:bg-surface-container-lowest" id="field-phone" name="phone" placeholder="+1 555-XXXX" type="tel" value="+1 555-0199"/>
+</div>
+</div>
+<!-- Parent / Guardian Information -->
+<div class="p-3 rounded-2xl bg-surface-container-low space-y-2.5">
+<span class="block font-label-sm text-[11px] uppercase tracking-wider text-outline font-bold">Guardian &amp; Emergency Details</span>
+<div class="grid grid-cols-2 gap-2.5">
+<div>
+<label class="block font-label-sm text-label-sm font-semibold text-on-surface mb-1" for="field-parent-name">Guardian Name *</label>
+<input class="w-full h-9 px-3 rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-sm focus:outline-none" id="field-parent-name" name="parentName" required="" type="text" value="David Montgomery"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm font-semibold text-on-surface mb-1" for="field-parent-phone">Guardian Contact *</label>
+<input class="w-full h-9 px-3 rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-sm focus:outline-none" id="field-parent-phone" name="parentPhone" required="" type="tel" value="+1 555-0192"/>
+</div>
+</div>
+</div>
+<!-- Class Allocation, Enrollment Date, Status -->
+<div class="grid grid-cols-3 gap-2">
+<div>
+<label class="block font-label-sm text-[11px] font-semibold text-on-surface mb-1" for="field-class">Class Assigned *</label>
+<select class="w-full h-10 px-2 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-sm focus:outline-none" id="field-class" name="class" required="">
+<option value="Grade 10-A">Grade 10 - A</option>
+<option selected="" value="Grade 10-B">Grade 10 - B</option>
+<option value="Grade 11-A">Grade 11 - A</option>
+<option value="Grade 11-C">Grade 11 - C</option>
+<option value="Grade 12-A">Grade 12 - A</option>
+</select>
+</div>
+<div>
+<label class="block font-label-sm text-[11px] font-semibold text-on-surface mb-1" for="field-enrollment">Enrollment Date</label>
+<input class="w-full h-10 px-2 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-sm focus:outline-none" id="field-enrollment" name="enrollmentDate" type="date" value="2023-08-20"/>
+</div>
+<div>
+<label class="block font-label-sm text-[11px] font-semibold text-on-surface mb-1" for="field-status">Status</label>
+<select class="w-full h-10 px-2 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-sm focus:outline-none" id="field-status" name="status">
+<option selected="" value="Active">Active</option>
+<option value="Probation">Probation</option>
+<option value="Suspended">Suspended</option>
+<option value="Alumni">Alumni</option>
+</select>
+</div>
+</div>
+<!-- Action Buttons in Drawer -->
+<div class="pt-3 pb-6 flex items-center justify-end gap-2.5">
+<button class="px-4 py-2.5 rounded-xl bg-surface-container text-on-surface font-headline-sm text-body-sm font-semibold hover:bg-surface-container-high transition-colors" onclick="closeStudentDrawer()" type="button">
+              Cancel
+            </button>
+<button class="px-5 py-2.5 rounded-xl bg-primary-container text-on-primary font-headline-sm text-body-sm font-bold shadow-md hover:bg-primary active:scale-95 transition-all" type="submit">
+              Save Student Record
+            </button>
+</div>
+</form>
+</div>
+</div>
+</div>
+<!-- ============================================== -->
+<!-- DELETE CONFIRMATION DIALOG MODAL SNIPPET       -->
+<!-- ============================================== -->
+<div class="fixed inset-0 z-50 pointer-events-none opacity-0 transition-opacity duration-200 flex items-center justify-center p-4" id="delete-dialog">
+<!-- Dark Scrim -->
+<div class="absolute inset-0 bg-inverse-surface/50 backdrop-blur-sm" onclick="closeDeleteDialog()"></div>
+<!-- Dialog Panel -->
+<div class="relative w-full max-w-sm bg-surface-container-lowest rounded-3xl p-5 shadow-2xl scale-95 transition-transform duration-200 ease-out z-10 flex flex-col items-center text-center">
+<div class="w-12 h-12 rounded-2xl bg-error-container text-on-error-container flex items-center justify-center mb-3 shadow-inner">
+<span class="material-symbols-outlined text-2xl">warning</span>
+</div>
+<h3 class="font-headline-md text-headline-sm font-bold text-on-surface mb-1">Archive Student Record?</h3>
+<p class="font-body-md text-body-sm text-on-surface-variant mb-5" id="delete-dialog-msg">
+        Are you sure you want to delete student <span class="font-bold text-on-surface" id="delete-student-name">Liam O'Connor</span>? This will archive their academic records.
+      </p>
+<div class="grid grid-cols-2 gap-2.5 w-full">
+<button class="w-full py-2.5 rounded-xl bg-surface-container text-on-surface font-headline-sm text-body-sm font-semibold hover:bg-surface-container-high transition-colors" onclick="closeDeleteDialog()" type="button">
+          Keep Record
+        </button>
+<button class="w-full py-2.5 rounded-xl bg-error text-on-error font-headline-sm text-body-sm font-bold shadow-md hover:opacity-90 active:scale-95 transition-all" onclick="confirmDeleteStudent()" type="button">
+          Yes, Archive
+        </button>
+</div>
+</div>
+</div>
+<!-- Quick Floating Toast Feedback -->
+<div class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-2 transition-all duration-300 flex items-center gap-2 px-4 py-2.5 rounded-xl bg-inverse-surface text-inverse-on-surface shadow-xl" id="toast-banner">
+<span class="material-symbols-outlined text-tertiary-fixed-dim text-body-lg" id="toast-icon">check_circle</span>
+<span class="font-label-md text-label-md font-medium" id="toast-message">Record updated successfully</span>
+</div>
+</div>
+<!-- Vanilla Interactive Logic for Drawer, Search, Sort & Delete -->
+<script>
+  let targetDeleteStudentName = "";
+  let targetDeleteAdmission = "";
+
+  function openStudentDrawer(mode, studentName = "") {
+    const modal = document.getElementById('student-modal');
+    const panel = document.getElementById('student-modal-panel');
+    const title = document.getElementById('modal-title');
+    const fullNameInput = document.getElementById('field-full-name');
+
+    if (mode === 'create') {
+      title.innerText = "Add New Student";
+      fullNameInput.value = "";
+      document.getElementById('field-roll').value = "UNIV-2024-" + Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('field-admission').value = "ADM-" + Math.floor(1000 + Math.random() * 9000);
+    } else {
+      title.innerText = "Edit Student Profile";
+      if (studentName) {
+        fullNameInput.value = studentName;
+      }
+    }
+
+    modal.classList.remove('pointer-events-none', 'opacity-0');
+    modal.classList.add('opacity-100');
+    panel.classList.remove('translate-y-full');
+  }
+
+  function closeStudentDrawer() {
+    const modal = document.getElementById('student-modal');
+    const panel = document.getElementById('student-modal-panel');
+    panel.classList.add('translate-y-full');
+    modal.classList.add('pointer-events-none', 'opacity-0');
+    modal.classList.remove('opacity-100');
+  }
+
+  function handleSaveStudent(e) {
+    e.preventDefault();
+    closeStudentDrawer();
+    showToast("Student profile successfully saved to registry", "check_circle");
+  }
+
+  function promptDeleteStudent(name, admissionNo) {
+    targetDeleteStudentName = name;
+    targetDeleteAdmission = admissionNo;
+    const dialog = document.getElementById('delete-dialog');
+    document.getElementById('delete-student-name').innerText = name;
+    document.getElementById('delete-dialog-msg').innerHTML = `Are you sure you want to delete student <span class="font-bold text-on-surface">${name}</span> (${admissionNo})? This will archive their academic records.`;
+    
+    dialog.classList.remove('pointer-events-none', 'opacity-0');
+    dialog.classList.add('opacity-100');
+  }
+
+  function closeDeleteDialog() {
+    const dialog = document.getElementById('delete-dialog');
+    dialog.classList.add('pointer-events-none', 'opacity-0');
+    dialog.classList.remove('opacity-100');
+  }
+
+  function confirmDeleteStudent() {
+    closeDeleteDialog();
+    const cards = document.querySelectorAll('.student-card');
+    cards.forEach(card => {
+      if (card.dataset.name === targetDeleteStudentName) {
+        card.style.transition = 'all 0.3s ease-out';
+        card.style.opacity = '0';
+        card.style.transform = 'scale(0.95)';
+        setTimeout(() => card.remove(), 300);
+      }
+    });
+    showToast(`Archived record for ${targetDeleteStudentName}`, "inventory_2");
+  }
+
+  function viewStudentDossier(name, roll, adm, grade, guardian, phone, attendance) {
+    showToast(`Opening digital dossier: ${name} (${roll})`, "school");
+  }
+
+  function handleSearch(query) {
+    const clearBtn = document.getElementById('search-clear-btn');
+    const cards = document.querySelectorAll('.student-card');
+    const noResults = document.getElementById('no-results-state');
+    const q = query.trim().toLowerCase();
+
+    if (q.length > 0) {
+      clearBtn.classList.remove('hidden');
+    } else {
+      clearBtn.classList.add('hidden');
+    }
+
+    let matchCount = 0;
+    cards.forEach(card => {
+      const name = (card.dataset.name || '').toLowerCase();
+      const roll = (card.dataset.roll || '').toLowerCase();
+      const adm = (card.dataset.admission || '').toLowerCase();
+
+      if (name.includes(q) || roll.includes(q) || adm.includes(q)) {
+        card.classList.remove('hidden');
+        matchCount++;
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+
+    if (matchCount === 0) {
+      noResults.classList.remove('hidden');
+    } else {
+      noResults.classList.add('hidden');
+    }
+  }
+
+  function clearSearch() {
+    const searchInput = document.getElementById('student-search-input');
+    searchInput.value = '';
+    handleSearch('');
+    searchInput.focus();
+  }
+
+  function setFilterChip(btn, category) {
+    document.querySelectorAll('.filter-chip').forEach(c => {
+      c.classList.remove('bg-primary-container', 'text-on-primary');
+      c.classList.add('bg-surface-container-lowest', 'text-on-surface-variant');
+    });
+    btn.classList.add('bg-primary-container', 'text-on-primary');
+    btn.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant');
+
+    const cards = document.querySelectorAll('.student-card');
+    cards.forEach(card => {
+      if (category === 'all') {
+        card.classList.remove('hidden');
+      } else if (category === 'grade10') {
+        card.innerText.includes('Grade 10') ? card.classList.remove('hidden') : card.classList.add('hidden');
+      } else if (category === 'grade11') {
+        card.innerText.includes('Grade 11') ? card.classList.remove('hidden') : card.classList.add('hidden');
+      } else if (category === 'grade12') {
+        card.innerText.includes('Grade 12') ? card.classList.remove('hidden') : card.classList.add('hidden');
+      } else if (category === 'probation') {
+        card.innerText.includes('Probation') ? card.classList.remove('hidden') : card.classList.add('hidden');
+      } else if (category === 'active') {
+        card.innerText.includes('Active') ? card.classList.remove('hidden') : card.classList.add('hidden');
+      } else {
+        card.classList.remove('hidden');
+      }
+    });
+  }
+
+  function toggleQuickExportToast() {
+    showToast("Student CSV directory scheduled for download", "cloud_download");
+  }
+
+  function showToast(message, icon = "check_circle") {
+    const toast = document.getElementById('toast-banner');
+    const toastMsg = document.getElementById('toast-message');
+    const toastIcon = document.getElementById('toast-icon');
+
+    toastMsg.innerText = message;
+    toastIcon.innerText = icon;
+    toast.classList.remove('opacity-0', 'pointer-events-none', '-translate-y-2');
+    toast.classList.add('opacity-100', 'translate-y-0');
+
+    setTimeout(() => {
+      toast.classList.add('opacity-0', 'pointer-events-none', '-translate-y-2');
+      toast.classList.remove('opacity-100', 'translate-y-0');
+    }, 2800);
+  }
+</script></main><nav class="fixed bottom-0 inset-x-0 z-40 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-1px_8px_rgba(0,0,0,0.04)]" data-active-classes="text-primary font-semibold"><div class="flex items-center justify-around h-16 px-space-xs"><a class="flex flex-col items-center justify-center gap-0.5 flex-1 h-full text-on-surface-variant hover:text-on-surface transition-colors" data-path="dashboard" href="#"><span class="material-symbols-outlined text-headline-md">space_dashboard</span><span class="font-label-sm text-[10px] leading-tight">Dashboard</span></a><a class="flex flex-col items-center justify-center gap-0.5 flex-1 h-full text-on-surface-variant hover:text-on-surface transition-colors" data-path="attendance-hub" href="#"><div class="relative flex items-center justify-center"><span class="material-symbols-outlined text-headline-md">drafts</span><span class="absolute -top-1 -right-2 w-2 h-2 rounded-full bg-secondary"></span></div><span class="font-label-sm text-[10px] leading-tight">Attendance</span></a><a aria-current="page" class="flex flex-col items-center justify-center gap-0.5 flex-1 h-full transition-colors text-primary font-semibold" data-path="students" href="#"><span class="material-symbols-outlined text-headline-md">group</span><span class="font-label-sm text-[10px] leading-tight">Students</span></a><a class="flex flex-col items-center justify-center gap-0.5 flex-1 h-full text-on-surface-variant hover:text-on-surface transition-colors" data-path="fees-and-payments" href="#"><span class="material-symbols-outlined text-headline-md">receipt_long</span><span class="font-label-sm text-[10px] leading-tight">Fees</span></a><button aria-label="More sections" class="flex flex-col items-center justify-center gap-0.5 flex-1 h-full text-on-surface-variant hover:text-on-surface active:text-primary transition-colors" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-md">drag_handle</span><span class="font-label-sm text-[10px] leading-tight">Drawer</span></button></div></nav><script>function toggleDrawer(){const d=document.getElementById('sms-drawer');const b=document.getElementById('sms-backdrop');const open=!d.classList.contains('-translate-x-full');if(open){d.classList.add('-translate-x-full');b.classList.add('pointer-events-none','opacity-0');b.classList.remove('pointer-events-auto','opacity-100');}else{d.classList.remove('-translate-x-full');b.classList.remove('pointer-events-none','opacity-0');b.classList.add('pointer-events-auto','opacity-100');}}</script></body></html>

@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><title>Lama Dev SMS</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: 'class', theme: { extend: { 'colors': { 'on-tertiary-container': '#4ddda2', 'on-error-container': '#93000a', 'on-surface': '#0b1c30', 'outline-variant': '#c7c4d7', 'primary': '#2a14b4', 'on-background': '#0b1c30', 'on-secondary-fixed': '#001e2f', 'error-container': '#ffdad6', 'primary-fixed': '#e3dfff', 'on-tertiary-fixed': '#002113', 'inverse-surface': '#213145', 'secondary-fixed': '#c9e6ff', 'surface-container': '#e5eeff', 'surface-variant': '#d3e4fe', 'error': '#ba1a1a', 'surface-tint': '#5148d7', 'surface-bright': '#f8f9ff', 'secondary-fixed-dim': '#89ceff', 'on-tertiary-fixed-variant': '#005236', 'on-error': '#ffffff', 'inverse-on-surface': '#eaf1ff', 'on-primary-fixed': '#100069', 'surface-container-high': '#dce9ff', 'surface-dim': '#cbdbf5', 'on-surface-variant': '#464554', 'on-primary-container': '#c1beff', 'on-secondary': '#ffffff', 'primary-fixed-dim': '#c3c0ff', 'surface-container-lowest': '#ffffff', 'on-primary': '#ffffff', 'tertiary-fixed-dim': '#4edea3', 'primary-container': '#4338ca', 'background': '#f8f9ff', 'tertiary-container': '#005e3f', 'surface': '#f8f9ff', 'surface-container-low': '#eff4ff', 'secondary-container': '#39b8fd', 'on-primary-fixed-variant': '#372abf', 'secondary': '#006591', 'inverse-primary': '#c3c0ff', 'surface-container-highest': '#d3e4fe', 'on-tertiary': '#ffffff', 'tertiary': '#00442d', 'on-secondary-fixed-variant': '#004c6e', 'on-secondary-container': '#004666', 'outline': '#777586', 'tertiary-fixed': '#6ffbbe' }, 'borderRadius': { 'DEFAULT': '0.25rem', 'lg': '0.5rem', 'xl': '0.75rem', 'full': '9999px' }, 'spacing': { 'space-xs': '0.25rem', 'gutter': '1.5rem', 'space-lg': '1.5rem', 'space-xl': '2rem', 'space-md': '1rem', 'space-sm': '0.5rem', 'gutter-sm': '1rem', 'margin-sm': '1rem', 'margin': '2rem' }, 'fontFamily': { 'body-md': ['Inter'], 'display-lg': ['Inter'], 'headline-lg': ['Inter'], 'body-sm': ['Inter'], 'display-lg-mobile': ['Inter'], 'body-lg': ['Inter'], 'label-md': ['Inter'], 'label-sm': ['Inter'], 'headline-md': ['Inter'], 'headline-sm': ['Inter'], 'code-sm': ['JetBrains Mono'] }, 'fontSize': { 'body-md': ['14px', { 'lineHeight': '20px', 'letterSpacing': '0em', 'fontWeight': '400' }], 'display-lg': ['32px', { 'lineHeight': '40px', 'letterSpacing': '-0.025em', 'fontWeight': '700' }], 'headline-lg': ['24px', { 'lineHeight': '32px', 'letterSpacing': '-0.02em', 'fontWeight': '600' }], 'body-sm': ['13px', { 'lineHeight': '18px', 'letterSpacing': '0em', 'fontWeight': '400' }], 'display-lg-mobile': ['26px', { 'lineHeight': '34px', 'letterSpacing': '-0.02em', 'fontWeight': '700' }], 'body-lg': ['16px', { 'lineHeight': '24px', 'letterSpacing': '-0.005em', 'fontWeight': '400' }], 'label-md': ['12px', { 'lineHeight': '16px', 'letterSpacing': '0.02em', 'fontWeight': '600' }], 'label-sm': ['11px', { 'lineHeight': '14px', 'letterSpacing': '0.04em', 'fontWeight': '600' }], 'headline-md': ['20px', { 'lineHeight': '28px', 'letterSpacing': '-0.015em', 'fontWeight': '600' }], 'headline-sm': ['16px', { 'lineHeight': '24px', 'letterSpacing': '-0.01em', 'fontWeight': '600' }], 'code-sm': ['12px', { 'lineHeight': '16px', 'letterSpacing': '0em', 'fontWeight': '500' }] } } } };</script><style>@layer base{html,body{width:100vw;min-height:100vh;margin:0;padding:0;background-color:#f8f9ff;color:#0b1c30;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}#sms-drawer{transition:transform 0.3s cubic-bezier(0.16,1,0.3,1);}#sms-backdrop{transition:opacity 0.3s cubic-bezier(0.16,1,0.3,1);}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased flex flex-col min-h-screen relative selection:bg-primary-container selection:text-white"><header class="fixed top-0 w-full z-40 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-space-md flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><button aria-label="Open Navigation Menu" class="w-11 h-11 flex items-center justify-center rounded-lg text-on-surface-variant hover:text-on-surface active:bg-surface-container transition-colors" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-md">menu</span></button><div class="flex items-center gap-space-xs truncate"><img alt="Lama Dev School Management Logo" class="h-8 w-auto object-contain shrink-0" src="https://lh3.googleusercontent.com/aida/AEtjO1VmmZxAGsqVPi2sJPdn_TJ0E9SlBE6dIrg1QeQIkZ-2yk3HHBrSwUw_1s_F5RjU7VGwvfr8UH8qKoB-EDafFIUBFyWgIr82KW8AwFKTI_uU1KavJqvzl152qB0tCGy2pA8ZzJGm7ES6l5uX1ihzD8QoSucNKbixpU1CUTVrP1uSM3bCQO4848mVyh5fpaZ3geSOigwcmPVNtOVaW1DP8uBNX5w3HiVNu8CkqJ1TIyaUr7Qd0llu6DYx_g"/><div class="flex flex-col min-w-0"><span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate leading-tight">Lama Dev SMS</span><span class="font-label-sm text-label-sm text-on-surface-variant truncate font-medium leading-none">Fees And Payments</span></div></div></div><div class="flex items-center gap-space-xs shrink-0"><a aria-label="Notifications" class="w-11 h-11 relative flex items-center justify-center rounded-lg text-on-surface-variant hover:text-on-surface active:bg-surface-container transition-colors" data-path="announcements" href="#"><span class="material-symbols-outlined text-headline-md">notifications</span><span class="absolute top-2 right-2 min-w-[18px] h-[18px] px-1 rounded-full bg-error text-on-error font-label-sm text-[10px] leading-tight flex items-center justify-center font-bold">3</span></a><div class="w-11 h-11 flex items-center justify-center pl-1"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shadow-[0_1px_3px_rgba(0,0,0,0.1)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtMLIVv89ZHUvX76WJuwmALP47Xy5pDHMIdsoyapfnYKbTZ47jGzZSi3IonIzapIinBxmeexZFceU_9hTFEJ4cfD8R18SYBeqAx1gfEixx7Y3YK_1wpiAI08_3afR70T2Og_-hka9dLaO4AKLUx13DQOmbmrgSTygXcCpnWBeu0aMdZw9B7-LK1pgEmTmXBhrWiYwe-hlKSZfKwaOLWVoTBXGOF9OzvVWkWaMxTskkkF_M6vMUd6g"/></div></div></div></header><div class="fixed inset-0 z-50 bg-inverse-surface/40 backdrop-blur-sm pointer-events-none opacity-0" id="sms-backdrop" onclick="toggleDrawer()"></div><aside class="fixed top-0 left-0 bottom-0 z-50 w-[290px] max-w-[85vw] bg-surface-container-lowest shadow-[0_20px_25px_-5px_rgba(15,23,42,0.1)] -translate-x-full flex flex-col pt-safe pb-safe" id="sms-drawer"><div class="h-16 px-space-md flex items-center justify-between border-b border-surface-container"><div class="flex items-center gap-space-sm"><img alt="Lama Dev School Management Logo" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1VmmZxAGsqVPi2sJPdn_TJ0E9SlBE6dIrg1QeQIkZ-2yk3HHBrSwUw_1s_F5RjU7VGwvfr8UH8qKoB-EDafFIUBFyWgIr82KW8AwFKTI_uU1KavJqvzl152qB0tCGy2pA8ZzJGm7ES6l5uX1ihzD8QoSucNKbixpU1CUTVrP1uSM3bCQO4848mVyh5fpaZ3geSOigwcmPVNtOVaW1DP8uBNX5w3HiVNu8CkqJ1TIyaUr7Qd0llu6DYx_g"/><span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Lama Dev SMS</span></div><button aria-label="Close Drawer" class="w-11 h-11 flex items-center justify-center rounded-lg text-on-surface-variant hover:text-on-surface active:bg-surface-container" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-md">close</span></button></div><div class="flex-1 overflow-y-auto px-space-md py-space-sm space-y-space-md"><div class="space-y-1"><p class="px-space-sm font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Main</p><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface hover:bg-surface-container transition-colors" data-path="dashboard" href="#" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-sm text-primary-container">dashboard</span><span>Dashboard</span></a></div><div class="space-y-1"><p class="px-space-sm font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Academic Management</p><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface hover:bg-surface-container transition-colors" data-path="students" href="#" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-sm text-on-surface-variant">school</span><span>Students</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface hover:bg-surface-container transition-colors" data-path="teachers" href="#" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-sm text-on-surface-variant">badge</span><span>Teachers</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface hover:bg-surface-container transition-colors" data-path="classes" href="#" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-sm text-on-surface-variant">meeting_room</span><span>Classes</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface hover:bg-surface-container transition-colors" data-path="subjects" href="#" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-sm text-on-surface-variant">auto_stories</span><span>Subjects</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface hover:bg-surface-container transition-colors" data-path="exams-and-results" href="#" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-sm text-on-surface-variant">fact_check</span><span>Exams &amp; Results</span></a><a class="flex items-center justify-between px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface hover:bg-surface-container transition-colors" data-path="attendance-hub" href="#" onclick="toggleDrawer()"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-headline-sm text-on-surface-variant">person_check</span><span>Attendance</span></div><span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-[10px] font-bold tracking-wide uppercase">Face AI</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface hover:bg-surface-container transition-colors" data-path="timetable" href="#" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-sm text-on-surface-variant">calendar_month</span><span>Timetable</span></a></div><div class="space-y-1"><p class="px-space-sm font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Administration</p><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface hover:bg-surface-container transition-colors" data-path="fees-and-payments" href="#" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-sm text-on-surface-variant">account_balance_wallet</span><span>Fees &amp; Payments</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface hover:bg-surface-container transition-colors" data-path="announcements" href="#" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-sm text-on-surface-variant">campaign</span><span>Announcements</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface hover:bg-surface-container transition-colors" data-path="reports" href="#" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-sm text-on-surface-variant">analytics</span><span>Reports</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface hover:bg-surface-container transition-colors" data-path="user-management" href="#" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-sm text-on-surface-variant">manage_accounts</span><span>User Management</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface hover:bg-surface-container transition-colors" data-path="settings" href="#" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-sm text-on-surface-variant">settings</span><span>Settings</span></a></div></div><div class="p-space-md border-t border-surface-container flex items-center gap-space-sm"><img alt="Profile" class="w-9 h-9 rounded-full object-cover shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtMLIVv89ZHUvX76WJuwmALP47Xy5pDHMIdsoyapfnYKbTZ47jGzZSi3IonIzapIinBxmeexZFceU_9hTFEJ4cfD8R18SYBeqAx1gfEixx7Y3YK_1wpiAI08_3afR70T2Og_-hka9dLaO4AKLUx13DQOmbmrgSTygXcCpnWBeu0aMdZw9B7-LK1pgEmTmXBhrWiYwe-hlKSZfKwaOLWVoTBXGOF9OzvVWkWaMxTskkkF_M6vMUd6g"/><div class="flex flex-col min-w-0"><span class="font-label-md text-label-md text-on-surface font-semibold truncate">Admin Console</span><span class="font-label-sm text-label-sm text-on-surface-variant truncate">superadmin@lamadev.edu</span></div></div></aside><main class="flex-1 flex flex-col relative w-full pt-16 pb-20 bg-surface min-h-[calc(100vh-4rem)]"><div class="flex flex-col w-full">
+<!-- Toast Notification Feedback Area -->
+<div class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2 max-w-[90vw] w-auto" id="sms-toast">
+<div class="flex items-center gap-space-sm px-space-md py-space-sm rounded-xl bg-inverse-surface text-inverse-on-surface shadow-xl">
+<span class="material-symbols-outlined text-secondary-container text-headline-sm" id="sms-toast-icon">check_circle</span>
+<span class="font-body-md text-body-md font-medium" id="sms-toast-msg">Operation completed successfully.</span>
+</div>
+</div>
+<div class="px-gutter-sm sm:px-gutter py-space-md space-y-space-md">
+<!-- Screen Title & Context Bar -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs">
+<div>
+<div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold tracking-wide uppercase mb-1">
+<span class="material-symbols-outlined text-[13px]">payments</span> Fiscal Period 2024–2025
+        </div>
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-on-surface tracking-tight">Fees &amp; Accounts Hub</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Real-time tuition tracking, ledger balances &amp; automated collection notices</p>
+</div>
+<div class="flex items-center gap-space-xs pt-1 sm:pt-0">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-on-tertiary-container animate-pulse"></span>
+          Ledger Synced 2m ago
+        </span>
+</div>
+</div>
+<!-- Summary KPI Cards -->
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-space-sm">
+<!-- Total Billed -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Total Billed</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-headline-sm">request_quote</span>
+</div>
+</div>
+<div>
+<span class="font-display-lg-mobile text-display-lg-mobile text-on-surface font-bold tracking-tight">$266,750</span>
+<p class="font-label-sm text-label-sm text-outline mt-0.5">380 Active Students</p>
+</div>
+</div>
+<!-- Collected -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Collected</span>
+<div class="w-8 h-8 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-headline-sm">check_circle</span>
+</div>
+</div>
+<div>
+<div class="flex items-baseline gap-1">
+<span class="font-display-lg-mobile text-display-lg-mobile text-on-surface font-bold tracking-tight">$248,300</span>
+<span class="font-label-sm text-label-sm font-semibold text-tertiary">93.1%</span>
+</div>
+<!-- Progress Bar mini -->
+<div class="w-full bg-surface-container rounded-full h-1.5 mt-2 overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 93.1%"></div>
+</div>
+</div>
+</div>
+<!-- Outstanding Balance -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Outstanding</span>
+<div class="w-8 h-8 rounded-lg bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-headline-sm">pending_actions</span>
+</div>
+</div>
+<div>
+<span class="font-display-lg-mobile text-display-lg-mobile text-secondary font-bold tracking-tight">$18,450</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">6.9% Unsettled balance</p>
+</div>
+</div>
+<!-- Overdue Accounts -->
+<div class="p-space-md rounded-xl bg-error-container text-on-error-container shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm font-semibold uppercase tracking-wider text-error">Overdue</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container-lowest text-error flex items-center justify-center">
+<span class="material-symbols-outlined text-headline-sm">warning</span>
+</div>
+</div>
+<div>
+<span class="font-display-lg-mobile text-display-lg-mobile font-bold tracking-tight text-on-error-container">14 Students</span>
+<p class="font-label-sm text-label-sm mt-0.5 text-error font-medium">Requires instant follow-up</p>
+</div>
+</div>
+</div>
+<!-- Visual Breakdown Card (Inline SVG Telemetry) -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm space-y-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary-container text-headline-sm">analytics</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Term Collection Ratio</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Target: $266.75K</span>
+</div>
+<!-- Responsive SVG Distribution Chart -->
+<div class="w-full">
+<svg class="w-full h-5 rounded-full overflow-hidden" preserveaspectratio="none" viewbox="0 0 600 24">
+<!-- Collected segment -->
+<rect fill="#2a14b4" height="24" rx="4" width="558" x="0" y="0"></rect>
+<!-- Partial/Pending segment -->
+<rect fill="#39b8fd" height="24" rx="2" width="22" x="560" y="0"></rect>
+<!-- Overdue segment -->
+<rect fill="#ba1a1a" height="24" rx="2" width="16" x="584" y="0"></rect>
+</svg>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-space-sm pt-1">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-primary shrink-0"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Cleared ($248,300)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-container shrink-0"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Partial Pending ($13,100)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-error shrink-0"></span>
+<span class="font-label-sm text-label-sm text-error font-medium">Critical Overdue ($5,350)</span>
+</div>
+</div>
+</div>
+<!-- Quick Actions Cluster -->
+<div class="space-y-space-xs">
+<p class="font-label-sm text-label-sm text-on-surface-variant font-semibold uppercase tracking-wider px-1">Ledger Operations</p>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm">
+<!-- + Record Demo Payment Button -->
+<button class="w-full flex items-center justify-center gap-space-xs px-space-md py-2.5 rounded-lg bg-primary-container text-on-primary font-body-md text-body-md font-semibold hover:bg-primary active:scale-[0.98] transition-all shadow-sm" onclick="openPaymentModal()">
+<span class="material-symbols-outlined text-headline-sm">add_card</span>
+<span>+ Record Demo Payment</span>
+</button>
+<!-- Export Fee Ledger CSV -->
+<button class="w-full flex items-center justify-center gap-space-xs px-space-md py-2.5 rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md font-medium hover:bg-surface-container active:scale-[0.98] transition-all shadow-sm" onclick="triggerCsvExport()">
+<span class="material-symbols-outlined text-headline-sm text-primary-container">sim_card_download</span>
+<span>Export Fee Ledger (CSV)</span>
+</button>
+<!-- Send Fee Reminders -->
+<button class="w-full flex items-center justify-center gap-space-xs px-space-md py-2.5 rounded-lg bg-surface-container text-on-surface font-body-md text-body-md font-medium hover:bg-surface-variant active:scale-[0.98] transition-all shadow-sm" onclick="sendBulkReminders()">
+<span class="material-symbols-outlined text-headline-sm text-secondary">mark_chat_unread</span>
+<span>Send Reminders (14 SMS)</span>
+</button>
+</div>
+</div>
+<!-- Filter & Search Controls -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm space-y-space-sm">
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-space-sm">
+<!-- Search Input -->
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-headline-sm">search</span>
+<input class="w-full h-10 pl-10 pr-4 rounded-lg bg-surface font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all" id="student-search-input" oninput="filterRecords()" placeholder="Search student name or Roll ID (e.g. UNIV-2024)..." type="text"/>
+</div>
+<!-- Filter Selects -->
+<div class="flex items-center gap-space-xs">
+<!-- Class Filter -->
+<div class="relative flex-1 sm:w-40">
+<select class="w-full h-10 pl-3 pr-8 rounded-lg bg-surface font-body-sm text-body-sm text-on-surface appearance-none focus:outline-none focus:bg-surface-container-lowest cursor-pointer" id="class-filter" onchange="filterRecords()">
+<option value="All">All Grades</option>
+<option value="Grade 10">Grade 10</option>
+<option value="Grade 11">Grade 11</option>
+<option value="Grade 12">Grade 12</option>
+<option value="Grade 9">Grade 9</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-outline pointer-events-none text-headline-sm">expand_more</span>
+</div>
+<!-- Status Filter -->
+<div class="relative flex-1 sm:w-40">
+<select class="w-full h-10 pl-3 pr-8 rounded-lg bg-surface font-body-sm text-body-sm text-on-surface appearance-none focus:outline-none focus:bg-surface-container-lowest cursor-pointer" id="status-filter" onchange="filterRecords()">
+<option value="All">All Statuses</option>
+<option value="Paid">Paid Only</option>
+<option value="Partial">Partial</option>
+<option value="Overdue">Overdue</option>
+<option value="Unpaid">Unpaid</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-outline pointer-events-none text-headline-sm">tune</span>
+</div>
+</div>
+</div>
+<!-- Quick status pill counters -->
+<div class="flex items-center gap-2 overflow-x-auto pb-1 text-label-sm font-label-sm">
+<span class="text-on-surface-variant shrink-0 font-medium">Quick Filters:</span>
+<button class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface hover:bg-surface-variant transition-colors font-medium" onclick="setQuickStatus('All')">All (4)</button>
+<button class="px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed hover:bg-secondary-fixed-dim transition-colors font-medium" onclick="setQuickStatus('Partial')">Partial (1)</button>
+<button class="px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant hover:bg-tertiary-fixed-dim transition-colors font-medium" onclick="setQuickStatus('Paid')">Fully Cleared (2)</button>
+<button class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container hover:opacity-90 transition-opacity font-medium" onclick="setQuickStatus('Overdue')">Overdue (1)</button>
+</div>
+</div>
+<!-- Fee Records List (Responsive Mobile Cards Stack) -->
+<div class="space-y-space-sm" id="records-container">
+<!-- Item 1: Ethan Rodriguez -->
+<div class="fee-card p-space-md rounded-xl bg-surface-container-lowest shadow-sm transition-all hover:shadow-md" data-grade="Grade 10" data-name="Ethan Rodriguez" data-roll="UNIV-2024-0842" data-status="Partial">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<img class="w-12 h-12 rounded-full object-cover shrink-0 shadow-sm" data-alt="Portrait photo of high school male student Ethan Rodriguez wearing an academy navy blue blazer, bright and friendly smile, studio soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnqRrmvL7--m3-hDXBq-TdfrkxnPEpM6PYk-DuKOEvabkD8dSpaXzpM08_BWPYhoFwvzAciksg-5tEt_mnx9LR2468O63Qej7QljPq2zZ2cXv1rArMuFjefb3p49cWHNmmzKha8sEsrd3s0axaELpx668bARR28A1E0tcoExFMrEgr1XISQZT0ZQJgvCBo8wFT-DMwVWHgfLpGAFj6CslzpFxiR9O8DNz2xspCMhwew2YX9c21taE"/>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5 flex-wrap">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">Ethan Rodriguez</h3>
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold">Grade 10-A</span>
+</div>
+<p class="font-code-sm text-code-sm text-outline font-medium tracking-tight mt-0.5">UNIV-2024-0842</p>
+</div>
+</div>
+<!-- Status Badge: Partial (Amber / Secondary Fixed tone) -->
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-bold shrink-0">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+            Partial ($600 Left)
+          </div>
+</div>
+<!-- Ledger Breakdown Box -->
+<div class="mt-space-sm p-space-sm rounded-lg bg-surface-container-low grid grid-cols-3 gap-space-xs text-center">
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Fee Category</span>
+<span class="font-body-sm text-body-sm text-on-surface font-semibold truncate block mt-0.5">Term 2 Tuition</span>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Paid / Total</span>
+<span class="font-body-sm text-body-sm text-on-surface font-semibold mt-0.5 block">$1,200 <span class="font-normal text-outline">/ $1,800</span></span>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-secondary font-medium">Balance Due</span>
+<span class="font-body-sm text-body-sm font-bold text-secondary mt-0.5 block">$600</span>
+</div>
+</div>
+<!-- Progress Indicator -->
+<div class="mt-space-xs">
+<div class="flex justify-between items-center text-label-sm text-on-surface-variant mb-1">
+<span>66.7% completed</span>
+<span class="text-error font-medium">Due: Nov 01, 2024</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1.5 overflow-hidden">
+<div class="bg-secondary-container h-full rounded-full" style="width: 66.7%"></div>
+</div>
+</div>
+<!-- Action Row -->
+<div class="mt-space-md pt-2 flex items-center justify-end gap-space-xs">
+<button class="px-3.5 py-1.5 rounded-lg bg-surface-container text-on-surface font-body-sm text-body-sm font-medium hover:bg-surface-variant transition-colors flex items-center gap-1" onclick="openReceipt('Ethan Rodriguez', 'UNIV-2024-0842', '$1,200', 'Partial Settled - Term 2 Tuition', 'REC-842-OCT24')">
+<span class="material-symbols-outlined text-[16px]">receipt</span> Receipt
+          </button>
+<button class="px-4 py-1.5 rounded-lg bg-primary-container text-on-primary font-body-sm text-body-sm font-semibold hover:bg-primary active:scale-95 transition-all flex items-center gap-1 shadow-sm" onclick="prefillPaymentModal('Ethan Rodriguez', 'UNIV-2024-0842', 'Term 2 Tuition &amp; Lab Fee', 1800, 1200, 600, 'Nov 01, 2024')">
+<span class="material-symbols-outlined text-[16px]">payments</span> Pay $600
+          </button>
+</div>
+</div>
+<!-- Item 2: Sophia Chen -->
+<div class="fee-card p-space-md rounded-xl bg-surface-container-lowest shadow-sm transition-all hover:shadow-md" data-grade="Grade 10" data-name="Sophia Chen" data-roll="UNIV-2024-0819" data-status="Paid">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<img class="w-12 h-12 rounded-full object-cover shrink-0 shadow-sm" data-alt="Portrait of an intelligent female high school student Sophia Chen with glasses in school library uniform, neat hair, vibrant and warm lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkuzG_8kvmmCqJYIR1Cjbfp7ZDqXn9d7lt1C7jzpn0K3ZA-6Ed2OcJOuEyNBvEdRSmlZkn0pPtzelrfnou_AsozhQtSLiVmHo_8B9TnjIgDGC6mdxXZxAAhuy8M-W5DM9l-Ugg-oiGPCYwisZk0cPcgcBcyXP8V9uom1ZgW90nJh3o8X75Zlf1iZu7ymqThhesPrL-7bN-YrDUGbfaaQoYmq8obMVxdlmotGgyopt6xHNORNV62oQ"/>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5 flex-wrap">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">Sophia Chen</h3>
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold">Grade 10-A</span>
+</div>
+<p class="font-code-sm text-code-sm text-outline font-medium tracking-tight mt-0.5">UNIV-2024-0819</p>
+</div>
+</div>
+<!-- Status Badge: Paid (Green/Tertiary Container tone) -->
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm font-bold shrink-0">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+            Paid (Cleared)
+          </div>
+</div>
+<div class="mt-space-sm p-space-sm rounded-lg bg-surface-container-low grid grid-cols-3 gap-space-xs text-center">
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Fee Category</span>
+<span class="font-body-sm text-body-sm text-on-surface font-semibold truncate block mt-0.5">Term 2 Tuition</span>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Paid / Total</span>
+<span class="font-body-sm text-body-sm text-on-surface font-semibold mt-0.5 block">$1,800 <span class="font-normal text-outline">/ $1,800</span></span>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-tertiary font-medium">Balance</span>
+<span class="font-body-sm text-body-sm font-bold text-tertiary mt-0.5 block">$0.00</span>
+</div>
+</div>
+<div class="mt-space-xs">
+<div class="flex justify-between items-center text-label-sm text-on-surface-variant mb-1">
+<span class="text-tertiary font-medium">100% Cleared</span>
+<span>Settled on Oct 04, 2024</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1.5 overflow-hidden">
+<div class="bg-tertiary-container h-full rounded-full" style="width: 100%"></div>
+</div>
+</div>
+<div class="mt-space-md pt-2 flex items-center justify-end gap-space-xs">
+<button class="px-4 py-1.5 rounded-lg bg-surface-container text-on-surface font-body-sm text-body-sm font-medium hover:bg-surface-variant transition-colors flex items-center gap-1" onclick="openReceipt('Sophia Chen', 'UNIV-2024-0819', '$1,800', 'Full Clearance - Term 2 Tuition', 'REC-819-OCT04')">
+<span class="material-symbols-outlined text-[16px] text-tertiary">verified</span> View Official Receipt
+          </button>
+</div>
+</div>
+<!-- Item 3: Marcus Brody -->
+<div class="fee-card p-space-md rounded-xl bg-surface-container-lowest shadow-sm transition-all hover:shadow-md" data-grade="Grade 12" data-name="Marcus Brody" data-roll="UNIV-2024-0612" data-status="Overdue">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<img class="w-12 h-12 rounded-full object-cover shrink-0 shadow-sm" data-alt="Close up face profile of high school student Marcus Brody, charismatic curly hair, soft academy collegiate lighting with neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjQ_Va1p_vuVYlamssMuTyu7kQ0ndCPuBUYlgY5YmkMAhtE7K9F75xi2m4Kmu4penOH9YnjaSGiG0WRMjqJRmGsJA3L_ucHcR0FLz4tc5y9CPjk1dk2rhY8FSvCNaM8H7WmyrRiyR4OYkhWf8_kp6Unz8vDsKYuoNCW0eUlRgfkhuJQJLODBptKyo6tJKyBvEBRK71iiGCngrVcABwbQohuFCUUujmWp3rtBbtzB0mbRJwDa1OPno"/>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5 flex-wrap">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">Marcus Brody</h3>
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold">Grade 12-B</span>
+</div>
+<p class="font-code-sm text-code-sm text-outline font-medium tracking-tight mt-0.5">UNIV-2024-0612</p>
+</div>
+</div>
+<!-- Status Badge: Overdue (Red/Error tone) -->
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-bold shrink-0">
+<span class="w-2 h-2 rounded-full bg-error animate-ping"></span>
+            Overdue 45 Days
+          </div>
+</div>
+<div class="mt-space-sm p-space-sm rounded-lg bg-surface-container-low grid grid-cols-3 gap-space-xs text-center">
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Fee Category</span>
+<span class="font-body-sm text-body-sm text-on-surface font-semibold truncate block mt-0.5">Tech Fee</span>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Paid / Total</span>
+<span class="font-body-sm text-body-sm text-on-surface font-semibold mt-0.5 block">$0 <span class="font-normal text-outline">/ $450</span></span>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-error font-medium">Overdue Amount</span>
+<span class="font-body-sm text-body-sm font-bold text-error mt-0.5 block">$450</span>
+</div>
+</div>
+<div class="mt-space-xs">
+<div class="flex justify-between items-center text-label-sm text-on-surface-variant mb-1">
+<span class="text-error font-semibold">Past Due: Sep 15, 2024</span>
+<span class="text-on-surface-variant">0% Paid</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1.5 overflow-hidden">
+<div class="bg-error h-full rounded-full" style="width: 6%"></div>
+</div>
+</div>
+<div class="mt-space-md pt-2 flex items-center justify-end gap-space-xs">
+<button class="px-3.5 py-1.5 rounded-lg bg-error-container text-on-error-container font-body-sm text-body-sm font-semibold hover:opacity-90 transition-opacity flex items-center gap-1" onclick="sendSingleNotice('Marcus Brody', 'UNIV-2024-0612', '$450')">
+<span class="material-symbols-outlined text-[16px]">priority_high</span> Send Notice
+          </button>
+<button class="px-4 py-1.5 rounded-lg bg-primary-container text-on-primary font-body-sm text-body-sm font-semibold hover:bg-primary active:scale-95 transition-all flex items-center gap-1 shadow-sm" onclick="prefillPaymentModal('Marcus Brody', 'UNIV-2024-0612', 'Annual Technology Fee', 450, 0, 450, 'Sep 15, 2024')">
+<span class="material-symbols-outlined text-[16px]">payments</span> Pay $450
+          </button>
+</div>
+</div>
+<!-- Item 4: Zoe Saldana -->
+<div class="fee-card p-space-md rounded-xl bg-surface-container-lowest shadow-sm transition-all hover:shadow-md" data-grade="Grade 9" data-name="Zoe Saldana" data-roll="UNIV-2024-0931" data-status="Paid">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<img class="w-12 h-12 rounded-full object-cover shrink-0 shadow-sm" data-alt="Portrait photography of young high school student Zoe Saldana smiling softly with natural hair, outdoor modern school courtyard setting, morning sunshine" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0XSz6nFiY1yEmnGdvMgmslhhNrTPGwi6AnsBpLnY57dVoj3IetQ5HljjolXlJI0wqMz20AdPZuxMyspXciu_JPJgrvdHMANbePIBGQ64sapkEO_aPvhcNeHEjAVzDjrhQt7MOjIFBhv12T7v_SLeEzbLwl1Wo06nnsIWxf6pIjZ81btmjT2u2xrmqBm5KguWznAMkFb0AOZrm5D2pWpAQ85RHzGhsiltMjzMB1sR3Jl-TRY6Zl_A"/>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5 flex-wrap">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">Zoe Saldana</h3>
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold">Grade 9-A</span>
+</div>
+<p class="font-code-sm text-code-sm text-outline font-medium tracking-tight mt-0.5">UNIV-2024-0931</p>
+</div>
+</div>
+<!-- Status Badge: Paid -->
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm font-bold shrink-0">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+            Paid (Cleared)
+          </div>
+</div>
+<div class="mt-space-sm p-space-sm rounded-lg bg-surface-container-low grid grid-cols-3 gap-space-xs text-center">
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Fee Category</span>
+<span class="font-body-sm text-body-sm text-on-surface font-semibold truncate block mt-0.5">Transportation</span>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Paid / Total</span>
+<span class="font-body-sm text-body-sm text-on-surface font-semibold mt-0.5 block">$320 <span class="font-normal text-outline">/ $320</span></span>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-tertiary font-medium">Balance</span>
+<span class="font-body-sm text-body-sm font-bold text-tertiary mt-0.5 block">$0.00</span>
+</div>
+</div>
+<div class="mt-space-xs">
+<div class="flex justify-between items-center text-label-sm text-on-surface-variant mb-1">
+<span class="text-tertiary font-medium">100% Cleared</span>
+<span>Settled on Oct 12, 2024</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1.5 overflow-hidden">
+<div class="bg-tertiary-container h-full rounded-full" style="width: 100%"></div>
+</div>
+</div>
+<div class="mt-space-md pt-2 flex items-center justify-end gap-space-xs">
+<button class="px-4 py-1.5 rounded-lg bg-surface-container text-on-surface font-body-sm text-body-sm font-medium hover:bg-surface-variant transition-colors flex items-center gap-1" onclick="openReceipt('Zoe Saldana', 'UNIV-2024-0931', '$320', 'Term Transportation Clearance', 'REC-931-OCT12')">
+<span class="material-symbols-outlined text-[16px] text-tertiary">verified</span> View Official Receipt
+          </button>
+</div>
+</div>
+</div>
+<!-- Empty State for Filters -->
+<div class="hidden p-space-xl rounded-xl bg-surface-container-lowest text-center space-y-space-sm shadow-sm" id="no-records-message">
+<div class="w-14 h-14 rounded-full bg-surface-container mx-auto flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-headline-lg">receipt_long</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">No fee records found</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-sm mx-auto">No student records match the active criteria. Try loosening search terms or selecting 'All Grades'.</p>
+<button class="px-4 py-2 rounded-lg bg-primary-container text-on-primary font-body-sm text-body-sm font-semibold hover:bg-primary transition-colors" onclick="resetFilters()">
+        Clear All Filters
+      </button>
+</div>
+</div>
+<!-- Record Fee Payment Slide-over / Modal (Fixed Overlay) -->
+<div class="fixed inset-0 z-50 pointer-events-none opacity-0 transition-opacity duration-300 flex items-end sm:items-center justify-center" id="payment-modal">
+<!-- Backdrop -->
+<div class="absolute inset-0 bg-inverse-surface/40 backdrop-blur-sm cursor-pointer" onclick="closePaymentModal()"></div>
+<!-- Modal Content Sheet -->
+<div class="relative w-full sm:max-w-md bg-surface-container-lowest rounded-t-2xl sm:rounded-2xl p-space-lg shadow-2xl z-10 transform translate-y-full sm:translate-y-0 transition-transform duration-300 max-h-[813px] overflow-y-auto">
+<!-- Modal Header -->
+<div class="flex items-center justify-between pb-space-sm border-none">
+<div class="flex items-center gap-space-xs">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed text-on-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-headline-sm">account_balance_wallet</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Record Payment</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Manual counter registration</p>
+</div>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-colors" onclick="closePaymentModal()">
+<span class="material-symbols-outlined text-headline-sm">close</span>
+</button>
+</div>
+<!-- Demo Environment Notice Pill -->
+<div class="mt-space-sm p-space-sm rounded-lg bg-secondary-fixed text-on-secondary-fixed flex items-start gap-2">
+<span class="material-symbols-outlined text-headline-sm shrink-0 text-secondary">info</span>
+<p class="font-label-sm text-label-sm leading-tight">
+<strong>Demonstration mode only.</strong> No live payment gateway connected. Transactions update the local session ledger.
+        </p>
+</div>
+<!-- Form Body -->
+<form class="mt-space-md space-y-space-md" id="record-payment-form" onsubmit="handlePaymentSubmit(event)">
+<!-- Student Selection Field -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface font-semibold mb-1">Student</label>
+<div class="flex items-center gap-2 p-2 rounded-lg bg-surface-container-low">
+<span class="material-symbols-outlined text-outline">school</span>
+<input class="w-full bg-transparent font-body-md text-body-md text-on-surface font-medium focus:outline-none" id="modal-student-name" readonly="" type="text" value="Ethan Rodriguez (UNIV-2024-0842)"/>
+</div>
+</div>
+<!-- Fee Category Display -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface font-semibold mb-1">Fee Category</label>
+<input class="w-full h-10 px-3 rounded-lg bg-surface font-body-md text-body-md text-on-surface font-medium focus:outline-none" id="modal-fee-category" readonly="" type="text" value="Term 2 Tuition &amp; Lab Fee"/>
+</div>
+<!-- Financial Summary Tile -->
+<div class="p-space-sm rounded-xl bg-surface-container flex items-center justify-between text-center">
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Total Fee</span>
+<span class="font-body-md text-body-md text-on-surface font-bold mt-0.5 block" id="modal-total-fee">$1,800</span>
+</div>
+<div class="h-6 w-px bg-outline-variant"></div>
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Amount Paid</span>
+<span class="font-body-md text-body-md text-tertiary font-bold mt-0.5 block" id="modal-amount-paid">$1,200</span>
+</div>
+<div class="h-6 w-px bg-outline-variant"></div>
+<div>
+<span class="block font-label-sm text-label-sm text-secondary font-semibold">Outstanding</span>
+<span class="font-body-md text-body-md text-secondary font-bold mt-0.5 block" id="modal-balance-due">$600</span>
+</div>
+</div>
+<!-- Payment Amount Input -->
+<div>
+<div class="flex items-center justify-between mb-1">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Payment Amount ($)</label>
+<button class="font-label-sm text-label-sm text-primary font-semibold hover:underline" onclick="setFullBalance()" type="button">Pay Full Balance</button>
+</div>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 font-headline-sm text-headline-sm font-semibold text-on-surface-variant">$</span>
+<input class="w-full h-11 pl-8 pr-4 rounded-lg bg-surface font-headline-sm text-headline-sm text-on-surface font-bold focus:outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all" id="payment-amount-input" min="1" required="" step="10" type="number" value="600"/>
+</div>
+</div>
+<!-- Payment Mode Picker -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface font-semibold mb-1.5">Payment Mode</label>
+<div class="grid grid-cols-3 gap-space-xs" id="payment-mode-group">
+<button class="mode-pill py-2 px-1 rounded-lg bg-primary-container text-on-primary font-label-sm text-label-sm font-bold text-center transition-all flex flex-col items-center gap-1 shadow-sm" onclick="selectPaymentMode(this, 'Bank Transfer')" type="button">
+<span class="material-symbols-outlined text-[18px]">account_balance</span>
+<span>Bank Transfer</span>
+</button>
+<button class="mode-pill py-2 px-1 rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm font-semibold text-center transition-all flex flex-col items-center gap-1 hover:bg-surface-variant" onclick="selectPaymentMode(this, 'Card (POS)')" type="button">
+<span class="material-symbols-outlined text-[18px]">credit_card</span>
+<span>Card (POS)</span>
+</button>
+<button class="mode-pill py-2 px-1 rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm font-semibold text-center transition-all flex flex-col items-center gap-1 hover:bg-surface-variant" onclick="selectPaymentMode(this, 'Cash (Desk)')" type="button">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+<span>Cash Desk</span>
+</button>
+</div>
+<input id="selected-payment-mode" type="hidden" value="Bank Transfer"/>
+</div>
+<!-- Due Date Indicator -->
+<div class="flex items-center justify-between text-body-sm text-on-surface-variant pt-1">
+<span class="font-label-sm text-label-sm">Due Date for this term:</span>
+<span class="font-body-sm text-body-sm text-on-surface font-semibold" id="modal-due-date">Nov 01, 2024</span>
+</div>
+<!-- Submit & Action buttons -->
+<div class="pt-space-sm space-y-space-xs">
+<button class="w-full py-3 rounded-xl bg-primary-container text-on-primary font-headline-sm text-headline-sm font-semibold hover:bg-primary active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-md" type="submit">
+<span class="material-symbols-outlined text-headline-sm">verified</span>
+<span>Confirm &amp; Print Demo Receipt</span>
+</button>
+<button class="w-full py-2.5 rounded-xl bg-surface text-on-surface-variant font-body-md text-body-md font-medium hover:bg-surface-container transition-colors" onclick="closePaymentModal()" type="button">
+            Cancel
+          </button>
+</div>
+</form>
+</div>
+</div>
+<!-- Receipt Viewer Slide-over / Modal -->
+<div class="fixed inset-0 z-50 pointer-events-none opacity-0 transition-opacity duration-300 flex items-center justify-center p-space-md" id="receipt-modal">
+<div class="absolute inset-0 bg-inverse-surface/40 backdrop-blur-sm cursor-pointer" onclick="closeReceiptModal()"></div>
+<div class="relative w-full max-w-sm bg-surface-container-lowest rounded-2xl p-space-lg shadow-2xl z-10 transform scale-95 transition-transform duration-300">
+<!-- Receipt Header -->
+<div class="text-center pb-space-sm">
+<div class="w-12 h-12 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant mx-auto flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-headline-lg">verified</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Lama Dev School Academy</h3>
+<p class="font-label-sm text-label-sm text-outline">Official Bursar Office Voucher</p>
+</div>
+<div class="mt-space-sm p-space-sm rounded-xl bg-surface-container-low space-y-space-xs font-body-sm text-body-sm">
+<div class="flex justify-between">
+<span class="text-on-surface-variant font-label-sm">Receipt Ref:</span>
+<span class="font-code-sm text-code-sm font-bold text-on-surface" id="receipt-ref">REC-842-OCT24</span>
+</div>
+<div class="flex justify-between">
+<span class="text-on-surface-variant font-label-sm">Student Name:</span>
+<span class="font-semibold text-on-surface" id="receipt-student">Ethan Rodriguez</span>
+</div>
+<div class="flex justify-between">
+<span class="text-on-surface-variant font-label-sm">Roll ID:</span>
+<span class="font-code-sm text-code-sm text-on-surface" id="receipt-roll">UNIV-2024-0842</span>
+</div>
+<div class="flex justify-between">
+<span class="text-on-surface-variant font-label-sm">Description:</span>
+<span class="font-medium text-on-surface" id="receipt-desc">Term 2 Tuition Settlement</span>
+</div>
+<div class="flex justify-between pt-2">
+<span class="text-on-surface font-bold">Amount Cleared:</span>
+<span class="text-headline-sm text-headline-sm font-bold text-tertiary" id="receipt-amount">$1,200.00</span>
+</div>
+</div>
+<div class="mt-space-md flex gap-space-xs">
+<button class="flex-1 py-2.5 rounded-lg bg-primary-container text-on-primary font-body-sm text-body-sm font-semibold hover:bg-primary transition-colors flex items-center justify-center gap-1" onclick="downloadMockPdfReceipt()">
+<span class="material-symbols-outlined text-[16px]">download</span> PDF Receipt
+        </button>
+<button class="px-4 py-2.5 rounded-lg bg-surface-container text-on-surface font-body-sm text-body-sm font-medium hover:bg-surface-variant transition-colors" onclick="closeReceiptModal()">
+          Close
+        </button>
+</div>
+</div>
+</div>
+<script>
+    // Toast helper
+    function showToast(message, icon = 'check_circle') {
+      const toast = document.getElementById('sms-toast');
+      const msgEl = document.getElementById('sms-toast-msg');
+      const iconEl = document.getElementById('sms-toast-icon');
+      if (!toast || !msgEl || !iconEl) return;
+      
+      msgEl.innerText = message;
+      iconEl.innerText = icon;
+      toast.classList.remove('opacity-0', 'pointer-events-none', '-translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none', '-translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 3200);
+    }
+
+    // Modal Control: Payment
+    function openPaymentModal() {
+      const modal = document.getElementById('payment-modal');
+      modal.classList.remove('pointer-events-none', 'opacity-0');
+      modal.classList.add('opacity-100');
+      const sheet = modal.querySelector('.transform');
+      if (sheet) sheet.classList.remove('translate-y-full');
+    }
+
+    function closePaymentModal() {
+      const modal = document.getElementById('payment-modal');
+      const sheet = modal.querySelector('.transform');
+      if (sheet) sheet.classList.add('translate-y-full');
+      modal.classList.add('opacity-0', 'pointer-events-none');
+      modal.classList.remove('opacity-100');
+    }
+
+    // Modal Pre-fill helper
+    function prefillPaymentModal(name, roll, category, total, paid, balance, due) {
+      document.getElementById('modal-student-name').value = `${name} (${roll})`;
+      document.getElementById('modal-fee-category').value = category;
+      document.getElementById('modal-total-fee').innerText = `$${total.toLocaleString()}`;
+      document.getElementById('modal-amount-paid').innerText = `$${paid.toLocaleString()}`;
+      document.getElementById('modal-balance-due').innerText = `$${balance.toLocaleString()}`;
+      document.getElementById('payment-amount-input').value = balance;
+      document.getElementById('modal-due-date').innerText = due;
+      openPaymentModal();
+    }
+
+    function setFullBalance() {
+      const balText = document.getElementById('modal-balance-due').innerText;
+      const num = parseInt(balText.replace(/[^0-9]/g, ''), 10) || 0;
+      document.getElementById('payment-amount-input').value = num;
+      showToast(`Payment field populated with balance: $${num}`);
+    }
+
+    function selectPaymentMode(btn, mode) {
+      document.getElementById('selected-payment-mode').value = mode;
+      const pills = document.querySelectorAll('.mode-pill');
+      pills.forEach(p => {
+        p.classList.remove('bg-primary-container', 'text-on-primary', 'font-bold');
+        p.classList.add('bg-surface-container', 'text-on-surface', 'font-semibold');
+      });
+      btn.classList.add('bg-primary-container', 'text-on-primary', 'font-bold');
+      btn.classList.remove('bg-surface-container', 'text-on-surface', 'font-semibold');
+    }
+
+    function handlePaymentSubmit(e) {
+      e.preventDefault();
+      const student = document.getElementById('modal-student-name').value;
+      const amt = document.getElementById('payment-amount-input').value;
+      const mode = document.getElementById('selected-payment-mode').value;
+      
+      closePaymentModal();
+      showToast(`Recorded Demo Payment of $${amt} via ${mode} for ${student.split(' ')[0]}!`, 'paid');
+    }
+
+    // Modal Control: Receipts
+    function openReceipt(name, roll, amount, desc, ref) {
+      document.getElementById('receipt-student').innerText = name;
+      document.getElementById('receipt-roll').innerText = roll;
+      document.getElementById('receipt-amount').innerText = amount;
+      document.getElementById('receipt-desc').innerText = desc;
+      document.getElementById('receipt-ref').innerText = ref;
+      
+      const modal = document.getElementById('receipt-modal');
+      modal.classList.remove('pointer-events-none', 'opacity-0');
+      modal.classList.add('opacity-100');
+      const box = modal.querySelector('.transform');
+      if (box) {
+        box.classList.remove('scale-95');
+        box.classList.add('scale-100');
+      }
+    }
+
+    function closeReceiptModal() {
+      const modal = document.getElementById('receipt-modal');
+      const box = modal.querySelector('.transform');
+      if (box) {
+        box.classList.add('scale-95');
+        box.classList.remove('scale-100');
+      }
+      modal.classList.add('opacity-0', 'pointer-events-none');
+      modal.classList.remove('opacity-100');
+    }
+
+    function downloadMockPdfReceipt() {
+      showToast('Downloading formal PDF Bursar receipt...', 'sim_card_download');
+      closeReceiptModal();
+    }
+
+    // CSV Ledger Export Simulator
+    function triggerCsvExport() {
+      const csvData = [
+        ["Roll ID", "Student Name", "Grade", "Fee Category", "Total Billed", "Paid", "Balance", "Status", "Due Date"],
+        ["UNIV-2024-0842", "Ethan Rodriguez", "Grade 10-A", "Term 2 Tuition & Lab Fee", "1800", "1200", "600", "Partial", "2024-11-01"],
+        ["UNIV-2024-0819", "Sophia Chen", "Grade 10-A", "Term 2 Tuition", "1800", "1800", "0", "Paid", "2024-10-04"],
+        ["UNIV-2024-0612", "Marcus Brody", "Grade 12-B", "Annual Technology Fee", "450", "0", "450", "Overdue", "2024-09-15"],
+        ["UNIV-2024-0931", "Zoe Saldana", "Grade 9-A", "Bus Transportation", "320", "320", "0", "Paid", "2024-10-12"]
+      ];
+
+      let csvContent = "data:text/csv;charset=utf-8," + csvData.map(e => e.join(",")).join("\n");
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement("a");
+      link.setAttribute("href", encodedUri);
+      link.setAttribute("download", "LamaDev_Fee_Ledger_Export.csv");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      showToast("Fee Ledger CSV downloaded successfully!", "download_done");
+    }
+
+    // Bulk Notices Simulator
+    function sendBulkReminders() {
+      showToast("Dispatching automated SMS/Email reminders to 14 overdue accounts...", "outgoing_mail");
+    }
+
+    function sendSingleNotice(student, roll, amount) {
+      showToast(`Reminder SMS queued for ${student} (${roll}) for ${amount}.`, "forward_to_inbox");
+    }
+
+    // Search and Filter records
+    function filterRecords() {
+      const searchVal = (document.getElementById('student-search-input').value || '').toLowerCase().trim();
+      const gradeVal = document.getElementById('class-filter').value;
+      const statusVal = document.getElementById('status-filter').value;
+
+      const cards = document.querySelectorAll('.fee-card');
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const name = (card.getAttribute('data-name') || '').toLowerCase();
+        const roll = (card.getAttribute('data-roll') || '').toLowerCase();
+        const grade = card.getAttribute('data-grade') || '';
+        const status = card.getAttribute('data-status') || '';
+
+        const matchesSearch = !searchVal || name.includes(searchVal) || roll.includes(searchVal);
+        const matchesGrade = gradeVal === 'All' || grade === gradeVal;
+        const matchesStatus = statusVal === 'All' || status === statusVal;
+
+        if (matchesSearch && matchesGrade && matchesStatus) {
+          card.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      const emptyNotice = document.getElementById('no-records-message');
+      if (emptyNotice) {
+        if (visibleCount === 0) {
+          emptyNotice.classList.remove('hidden');
+        } else {
+          emptyNotice.classList.add('hidden');
+        }
+      }
+    }
+
+    function setQuickStatus(status) {
+      const statusSelect = document.getElementById('status-filter');
+      if (statusSelect) {
+        statusSelect.value = status;
+        filterRecords();
+      }
+    }
+
+    function resetFilters() {
+      document.getElementById('student-search-input').value = '';
+      document.getElementById('class-filter').value = 'All';
+      document.getElementById('status-filter').value = 'All';
+      filterRecords();
+    }
+  </script>
+</div></main><nav class="fixed bottom-0 inset-x-0 z-40 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-1px_8px_rgba(0,0,0,0.04)]" data-active-classes="text-primary font-semibold"><div class="flex items-center justify-around h-16 px-space-xs"><a class="flex flex-col items-center justify-center gap-0.5 flex-1 h-full text-on-surface-variant hover:text-on-surface transition-colors" data-path="dashboard" href="#"><span class="material-symbols-outlined text-headline-md">space_dashboard</span><span class="font-label-sm text-[10px] leading-tight">Dashboard</span></a><a class="flex flex-col items-center justify-center gap-0.5 flex-1 h-full text-on-surface-variant hover:text-on-surface transition-colors" data-path="attendance-hub" href="#"><div class="relative flex items-center justify-center"><span class="material-symbols-outlined text-headline-md">drafts</span><span class="absolute -top-1 -right-2 w-2 h-2 rounded-full bg-secondary"></span></div><span class="font-label-sm text-[10px] leading-tight">Attendance</span></a><a class="flex flex-col items-center justify-center gap-0.5 flex-1 h-full text-on-surface-variant hover:text-on-surface transition-colors" data-path="students" href="#"><span class="material-symbols-outlined text-headline-md">group</span><span class="font-label-sm text-[10px] leading-tight">Students</span></a><a aria-current="page" class="flex flex-col items-center justify-center gap-0.5 flex-1 h-full transition-colors text-primary font-semibold" data-path="fees-and-payments" href="#"><span class="material-symbols-outlined text-headline-md">receipt_long</span><span class="font-label-sm text-[10px] leading-tight">Fees</span></a><button aria-label="More sections" class="flex flex-col items-center justify-center gap-0.5 flex-1 h-full text-on-surface-variant hover:text-on-surface active:text-primary transition-colors" onclick="toggleDrawer()"><span class="material-symbols-outlined text-headline-md">drag_handle</span><span class="font-label-sm text-[10px] leading-tight">Drawer</span></button></div></nav><script>function toggleDrawer(){const d=document.getElementById('sms-drawer');const b=document.getElementById('sms-backdrop');const open=!d.classList.contains('-translate-x-full');if(open){d.classList.add('-translate-x-full');b.classList.add('pointer-events-none','opacity-0');b.classList.remove('pointer-events-auto','opacity-100');}else{d.classList.remove('-translate-x-full');b.classList.remove('pointer-events-none','opacity-0');b.classList.add('pointer-events-auto','opacity-100');}}</script></body></html>

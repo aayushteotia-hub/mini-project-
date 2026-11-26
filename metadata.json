@@ -1,0 +1,6 @@
+{
+  "name": "University Student Management System",
+  "description": "Clean, modern University Student Management System with Role-Based Dashboards, Dual-Method Face & Roll Number Attendance, Marks, Notices, Complaints, Voting, and Notifications.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
